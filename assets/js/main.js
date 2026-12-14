@@ -103,12 +103,31 @@ function fillCounts() {
   });
 }
 
+function initNav() {
+  const links = [...document.querySelectorAll(".section-nav a")];
+  const byId = new Map(links.map(a => [a.getAttribute("href").slice(1), a]));
+  const seen = new Map();
+  const observer = new IntersectionObserver(entries => {
+    entries.forEach(e => seen.set(e.target.id, e.isIntersecting ? e.intersectionRatio : 0));
+    let best = null;
+    seen.forEach((ratio, id) => { if (ratio > 0 && (!best || ratio > seen.get(best))) best = id; });
+    links.forEach(a => a.classList.remove("is-active"));
+    if (best && byId.has(best)) {
+      const a = byId.get(best);
+      a.classList.add("is-active");
+      a.scrollIntoView({ block: "nearest", inline: "nearest" });
+    }
+  }, { rootMargin: "-80px 0px -45% 0px", threshold: [0, 0.1, 0.3, 0.6] });
+  byId.forEach((a, id) => { const sec = document.getElementById(id); if (sec) observer.observe(sec); });
+}
+
 function initTheme() {
   const button = el("theme-toggle");
   const sync = () => {
     const dark = document.documentElement.dataset.theme === "dark";
     button.setAttribute("aria-pressed", String(dark));
     button.querySelector(".theme-label").textContent = dark ? "Light mode" : "Dark mode";
+    button.setAttribute("aria-label", dark ? "Switch to light mode" : "Switch to dark mode");
   };
   sync();
   button.addEventListener("click", () => {
@@ -173,8 +192,14 @@ async function start() {
   let wide = window.innerWidth >= 640;
   window.addEventListener("resize", () => {
     const now = window.innerWidth >= 640;
-    if (now !== wide) { wide = now; renderStatic(data); }
+    if (now === wide) return;
+    wide = now;
+    renderStatic(data);
+    renderDynamicQuestions();
+    renderInsight();
+    renderExplore(data, s);
   });
+  initNav();
 }
 
 start();

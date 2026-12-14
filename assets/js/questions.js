@@ -1,5 +1,5 @@
 import { median, ties, money, moneyShort, num, pct, days, miles, listJoin, esc, el, table, parseAmount } from "./util.js";
-import { draw, baseOptions } from "./charts.js";
+import { draw, baseOptions, isNarrow } from "./charts.js";
 
 const MONTHS = ["January", "February", "March", "April", "May", "June", "July", "August", "September", "October", "November", "December"];
 const MONTHS_SHORT = MONTHS.map(m => m.slice(0, 3));
@@ -19,9 +19,11 @@ function sizeBox(id, count) {
 
 function hbar(id, labels, values, colors, opts) {
   sizeBox(id, labels.length);
+  const narrow = isNarrow();
+  const label = narrow && opts.shortLabel ? opts.shortLabel : opts.label;
   draw(id, t => {
-    const o = baseOptions(t, { horizontal: true, format: opts.tick, valueTitle: opts.valueTitle, categoryTitle: opts.categoryTitle, zero: opts.zero, padding: { right: opts.labelRoom || 80, left: opts.leftRoom || 0 } });
-    o.plugins.valueLabels = { format: opts.label };
+    const o = baseOptions(t, { horizontal: true, format: opts.tick, valueTitle: opts.valueTitle, categoryTitle: opts.categoryTitle, zero: opts.zero, padding: { right: narrow ? Math.min(52, opts.labelRoom || 80) : opts.labelRoom || 80, left: opts.leftRoom || 0 } });
+    o.plugins.valueLabels = { format: label };
     o.plugins.tooltip.callbacks = { title: items => opts.tipTitle ? opts.tipTitle(items[0].dataIndex) : labels[items[0].dataIndex], label: ctx => opts.tip(ctx.dataIndex) };
     if (opts.min !== undefined) o.scales.x.min = opts.min;
     if (opts.max !== undefined) o.scales.x.max = opts.max;
@@ -51,7 +53,7 @@ function q1(data, q) {
   el("q1-answer").innerHTML = `<strong>${esc(listJoin(win.map(r => r.city)))}</strong> ${win.length > 1 ? "tie for" : "has"} the highest median sale price, <strong>${money(win[0].median)}</strong> across ${num(win[0].sales)} sales. ` +
     `${esc(next.city)} is next at ${money(next.median)}, and ${esc(lowest.city)} is lowest at ${money(lowest.median)}.`;
   hbar("q1-chart", rows.map(r => r.city), rows.map(r => r.median), t => rows.map(r => q.answer.includes(r.city) ? t.accent : t.muted), {
-    tick: v => moneyShort(v), valueTitle: "Median sale price", categoryTitle: "City", label: v => money(v), labelRoom: 70,
+    tick: v => moneyShort(v), valueTitle: "Median sale price", categoryTitle: "City", label: v => money(v), shortLabel: v => moneyShort(v), labelRoom: 70,
     tip: i => [`Median sale price: ${money(rows[i].median)}`, `Sales: ${num(rows[i].sales)}`],
   });
   el("q1-table").innerHTML = table(["City", "Median sale price", "Sales"], rows.map(r => ({ highlight: q.answer.includes(r.city), cells: [esc(r.city), money(r.median), num(r.sales)] })));
@@ -66,7 +68,7 @@ function q2(data, q) {
   const labels = rows.map(r => r.city);
   sizeBox("q2-chart", rows.length);
   draw("q2-chart", t => {
-    const o = baseOptions(t, { horizontal: true, format: v => moneyShort(v), valueTitle: "Sale price, all rows", categoryTitle: "City", zero: false, padding: { right: 56 } });
+    const o = baseOptions(t, { horizontal: true, format: v => moneyShort(v), valueTitle: "Sale price, all rows", categoryTitle: "City", zero: false, padding: { right: isNarrow() ? 44 : 56 } });
     o.plugins.legend.display = true;
     o.plugins.legend.labels.generateLabels = () => [
       { text: "Median", fillStyle: t.text2, strokeStyle: t.text2, pointStyle: "circle", fontColor: t.text2, datasetIndex: 1 },
@@ -123,7 +125,6 @@ function q3(data, q) {
     o.scales.x.offset = false;
     o.scales.x.ticks.font = { family: t.font, size: 12, weight: 600 };
     o.scales.x.border = { display: false };
-    o.scales.x.title = { display: true, text: "City rank by mean sale price (1 = highest)", color: t.text2, font: { family: t.font, size: 12, weight: 600 }, padding: { top: 10 } };
     o.plugins.slopeLabels = {
       left: rows.map(r => narrow ? String(r.rank_all) : `${r.city}  ${r.rank_all}`),
       right: rows.map(r => `${r.rank_valid}  ${r.city}`),
@@ -252,6 +253,10 @@ function showError(prefix, text) {
   el(prefix + "-table").innerHTML = "";
 }
 
+function cityLabel(city) {
+  return isNarrow() ? city.replace(/, [A-Z]{2}$/, "") : city;
+}
+
 function chartTitle(id, text) {
   el(id + "-chart-title").textContent = text;
 }
@@ -268,8 +273,8 @@ export function renderQ7(data, s) {
     el("q7-answer").innerHTML = `With exactly ${num(beds)} ${beds === 1 ? "bedroom" : "bedrooms"}, <strong>${esc(listJoin(win.map(x => x.city)))}</strong> ${win.length > 1 ? "tie for" : "has"} the lowest median sale price: <strong>${money(win[0].median)}</strong> (${win.length > 1 ? listJoin(win.map(x => num(x.sales))) + " sales" : num(win[0].sales) + (win[0].sales === 1 ? " sale" : " sales")}).` +
       (res.none.length ? ` No ${num(beds)}-bedroom sales in ${esc(listJoin(res.none))}.` : "");
   }
-  hbar("q7-chart", res.rows.map(x => `${x.city} (${num(x.sales)})`), res.rows.map(x => x.median), t => res.rows.map(x => res.lowest.includes(x.city) ? t.accent : t.muted), {
-    tick: v => moneyShort(v), valueTitle: "Median sale price", categoryTitle: "City (number of sales)", label: v => money(v), labelRoom: 70,
+  hbar("q7-chart", res.rows.map(x => `${cityLabel(x.city)} (${num(x.sales)})`), res.rows.map(x => x.median), t => res.rows.map(x => res.lowest.includes(x.city) ? t.accent : t.muted), {
+    tick: v => moneyShort(v), valueTitle: "Median sale price", categoryTitle: "City (number of sales)", label: v => money(v), shortLabel: v => moneyShort(v), labelRoom: 70,
     tipTitle: i => res.rows[i].city, tip: i => [`Median sale price: ${money(res.rows[i].median)}`, `Sales: ${num(res.rows[i].sales)}`],
   });
   el("q7-table").innerHTML = table(["City", "Median sale price", "Sales"], res.rows.map(x => ({ highlight: res.lowest.includes(x.city), cells: [esc(x.city), money(x.median), num(x.sales)] })));
@@ -290,7 +295,7 @@ export function renderQ8(data, s) {
     el("q8-answer").innerHTML = `For sales from ${money(min)} to ${money(max)}, <strong>${esc(listJoin(win.map(x => x.city)))}</strong> ${win.length > 1 ? "tie for" : "has"} the shortest median days on market: <strong>${days(win[0].median)}</strong> (${listJoin(win.map(x => num(x.sales)))} ${win.length === 1 && win[0].sales === 1 ? "sale" : "sales"} used${win.length > 1 ? ", in that order" : ""}).` +
       scopeNote(data, min, max) + (res.none.length ? ` No sales with both dates in this range in ${esc(listJoin(res.none))}.` : "");
   }
-  hbar("q8-chart", res.rows.map(x => `${x.city} (${num(x.sales)})`), res.rows.map(x => x.median), t => res.rows.map(x => res.shortest.includes(x.city) ? t.accent : t.muted), {
+  hbar("q8-chart", res.rows.map(x => `${cityLabel(x.city)} (${num(x.sales)})`), res.rows.map(x => x.median), t => res.rows.map(x => res.shortest.includes(x.city) ? t.accent : t.muted), {
     tick: v => num(v), valueTitle: "Median days on market", categoryTitle: "City (sales used)", label: v => days(v), labelRoom: 64,
     tipTitle: i => res.rows[i].city, tip: i => [`Median days on market: ${days(res.rows[i].median)}`, `Sales used: ${num(res.rows[i].sales)}`],
   });
@@ -310,7 +315,7 @@ export function renderQ9(data, s) {
   }
   el("q9-chart").parentElement.style.height = "300px";
   draw("q9-chart", t => {
-    const o = baseOptions(t, { format: v => num(v), valueTitle: "Number of sales", categoryTitle: `Month of sale, ${s.q9.year}`, padding: { top: 18 } });
+    const o = baseOptions(t, { format: v => num(v), integer: true, valueTitle: "Number of sales", categoryTitle: `Month of sale, ${s.q9.year}`, padding: { top: 18 } });
     o.plugins.valueLabels = { format: v => num(v) };
     o.plugins.tooltip.callbacks = { title: items => `${MONTHS[items[0].dataIndex]} ${s.q9.year}`, label: ctx => `Sales: ${num(ctx.raw)}` };
     o.plugins.emptyMessage = { text: res.total ? "" : "No sales in this city and year" };
@@ -338,7 +343,7 @@ export function renderQ10(data, s) {
   res.dist.forEach(d => { bins[Math.min(15, Math.floor(d))]++; });
   el("q10-chart").parentElement.style.height = "300px";
   draw("q10-chart", t => {
-    const o = baseOptions(t, { format: v => num(v), valueTitle: "Number of sales", categoryTitle: "Straight-line miles to campus", padding: { top: 22 } });
+    const o = baseOptions(t, { format: v => num(v), integer: true, valueTitle: "Number of sales", categoryTitle: "Straight-line miles to campus", padding: { top: 22 } });
     o.scales.x.ticks.maxRotation = 0;
     o.scales.x.ticks.autoSkip = true;
     o.datasets = { bar: { categoryPercentage: 1, barPercentage: 0.92 } };

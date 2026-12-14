@@ -124,6 +124,10 @@ const emptyMessage = {
   },
 };
 
+export function isNarrow() {
+  return window.innerWidth < 640;
+}
+
 export function setup() {
   Chart.register(valueLabels, slopeLabels, markerLine, emptyMessage);
 }
@@ -134,14 +138,15 @@ export function baseOptions(t, opts = {}) {
     beginAtZero: opts.zero !== false,
     grid: { color: t.grid, drawTicks: false },
     border: { display: false },
-    ticks: { color: t.text3, padding: 6, maxTicksLimit: 6, callback: opts.format || (v => v) },
+    ticks: { color: t.text3, padding: 6, maxTicksLimit: 6, callback: opts.format || (v => v), precision: opts.integer ? 0 : undefined },
+    suggestedMax: opts.integer ? 1 : undefined,
     title: { display: !!opts.valueTitle, text: opts.valueTitle, color: t.text2, font: { family: t.font, size: 12, weight: 600 } },
   };
   const categoryAxis = {
     grid: { display: false },
     border: { color: t.baseline },
-    ticks: { color: t.text2, autoSkip: false, font: { family: t.font, size: 11 } },
-    title: { display: !!opts.categoryTitle, text: opts.categoryTitle, color: t.text2, font: { family: t.font, size: 12, weight: 600 } },
+    ticks: { color: t.text2, autoSkip: false, font: { family: t.font, size: isNarrow() ? 10 : 11 } },
+    title: { display: !!opts.categoryTitle && !(horizontal && isNarrow()), text: opts.categoryTitle, color: t.text2, font: { family: t.font, size: 12, weight: 600 } },
   };
   return {
     responsive: true,

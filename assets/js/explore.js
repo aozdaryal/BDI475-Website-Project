@@ -136,11 +136,12 @@ function drawHistogram(data, idx) {
   for (const i of idx) bins[Math.min(bins.length - 1, Math.floor(data.r.p[i] / step))]++;
   const labels = bins.map((b, i) => i === bins.length - 1 ? moneyShort(top) + "+" : moneyShort(i * step));
   draw("explore-hist", t => {
-    const o = baseOptions(t, { format: v => num(v), valueTitle: "Number of sales", categoryTitle: "Sale price" });
+    const o = baseOptions(t, { format: v => num(v), integer: true, valueTitle: "Number of sales", categoryTitle: "Sale price" });
     o.datasets = { bar: { categoryPercentage: 1, barPercentage: 0.9 } };
     o.scales.x.ticks.autoSkip = false;
     o.scales.x.ticks.maxRotation = 0;
-    o.scales.x.ticks.callback = function (v, i) { return i % 6 === 0 || i === bins.length - 1 ? this.getLabelForValue(v) : ""; };
+    const every = window.innerWidth < 640 ? 10 : 6;
+    o.scales.x.ticks.callback = function (v, i) { return i % every === 0 || i === bins.length - 1 ? this.getLabelForValue(v) : ""; };
     o.plugins.tooltip.callbacks = {
       title: items => { const i = items[0].dataIndex; return i === bins.length - 1 ? `${money(top)} or more` : `${money(i * step)} to ${money(i * step + step - 1)}`; },
       label: ctx => `Sales: ${num(ctx.raw)}`,
@@ -219,6 +220,7 @@ function renderTable(data, s) {
 
 function initMap(data, s, onChange) {
   map = L.map("map", { scrollWheelZoom: false, zoomSnap: 0.5, attributionControl: true });
+  map.fitBounds(L.latLngBounds(data.cities.map(c => [c.lat, c.lon])), { padding: [30, 30] });
   setTiles();
   markers = data.cities.map((c, i) => {
     const m = L.circleMarker([c.lat, c.lon], { radius: 6, weight: 2 }).addTo(map);
@@ -260,7 +262,7 @@ function updateMap(data, s, refit) {
     m.bindTooltip(`<strong>${esc(c.name)}</strong><br>${esc(data.campuses[c.campus].short)} campus area<br>${num(counts[i])} sales · median ${money(med)}`, { direction: "top", offset: [0, -6] });
     if (selected) m.bringToFront();
   });
-  if (refit || !map._loaded) {
+  if (refit) {
     let pts = data.cities;
     if (s.f.loc.kind === "city") pts = [data.cities[s.f.loc.index]];
     if (s.f.loc.kind === "campus") pts = data.cities.filter(c => c.campus === s.f.loc.index);

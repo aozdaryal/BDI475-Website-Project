@@ -5,7 +5,7 @@
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>College-Town Home Sales: Prices, Speed and Taxes Near 11 Campuses</title>
   <meta name="description" content="An analysis of 35,442 home sales near 11 university campuses, 2023 to 2026: prices, days on market, property taxes and distance to campus.">
-  <link rel="icon" href="data:,">
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='7' fill='%2313294b'/%3E%3Cpath d='M7 16l9-8 9 8v9H19v-6h-6v6H7z' fill='%23eb6834'/%3E%3C/svg%3E">
   <script>
     (function () {
       var t = null;
@@ -150,7 +150,7 @@
         <div class="kpi"><p class="kpi-label">Median sale price</p><p class="kpi-value" id="k-price">—</p><p class="kpi-sub">Half sold for more, half for less</p></div>
         <div class="kpi"><p class="kpi-label">Median price per sq ft</p><p class="kpi-value" id="k-ppsf">—</p><p class="kpi-sub">Homes of 300 sq ft or more</p></div>
         <div class="kpi"><p class="kpi-label">Median days on market</p><p class="kpi-value" id="k-dom">—</p><p class="kpi-sub" id="k-dom-sub">&nbsp;</p></div>
-        <div class="kpi"><p class="kpi-label">Median distance to campus</p><p class="kpi-value" id="k-miles">—</p><p class="kpi-sub">Straight-line miles</p></div>
+        <div class="kpi"><p class="kpi-label">Median distance</p><p class="kpi-value" id="k-miles">—</p><p class="kpi-sub">Straight-line miles to campus</p></div>
       </div>
 
       <div class="explore-grid">
@@ -227,7 +227,7 @@
         <p class="q-tag">Q3</p>
         <h3 id="q3-title">How do city rankings by mean sale price change when the price rule is applied?</h3>
         <p class="answer" id="q3-answer"></p>
-        <p class="chart-title">Rank by mean sale price: all rows vs. valid prices</p>
+        <p class="chart-title">City rank by mean sale price (1 = highest), all rows vs. valid prices</p>
         <div class="chart-box"><canvas id="q3-chart" role="img" aria-label="Slope chart of each city's rank by mean sale price, all rows versus valid prices"></canvas></div>
         <details><summary>Show the numbers</summary><div id="q3-table" class="table-wrap"></div></details>
       </article>
@@ -335,10 +335,10 @@
       <article class="card prose" id="p2" aria-labelledby="p2-title">
         <p class="q-tag">P2</p>
         <h3 id="p2-title">Working with a coding agent</h3>
-        <p>In earlier assignments I answered questions like Q1 to Q6 myself, writing pandas and SQL in a Jupyter notebook one cell at a time. For this project I directed Claude, a coding agent, and the work felt different in three ways.</p>
-        <p>First, the scope was different. A notebook could answer Q1 to Q6 in an afternoon, but it cannot publish a page where Q7 to Q10 recalculate at a grader's settings, with a map, a shareable link, a dark mode and a phone layout. The agent built all of that from plain descriptions, and my time went into deciding the rules, the layout and what to check rather than into syntax.</p>
-        <p>Second, checking became a separate step instead of something that happens as I type. The agent wrote the code faster than I could read it, so I asked it to prove its numbers: it recomputed every Q1 to Q6 answer a second way with SQL on the SQLite copy of the data, and tested Q7 to Q10 at random settings against a separate Python calculation. In a notebook I usually spot-check one or two results by hand.</p>
-        <p>Third, the agent's mistakes were confident ones. In Part 1 its price chart labeled the $1,250,000 range "$1.3M", and its own check reported my live site still showed the placeholder after it had already updated, because it had read a cached copy. In this project its first draft of P1 said most homes sold without a list date looked like builder sales, when the figure it had just computed was 16%. Each was caught by checking against something independent, a screenshot of the chart, the deployed file, or the number itself, not by rereading the code.</p>
+        <p>In earlier assignments I answered questions like Q1 to Q6 myself, writing pandas and SQL in a Jupyter notebook. For this project I directed Claude, a coding agent, and the work changed in three ways.</p>
+        <p>First, the scope. A notebook can answer Q1 to Q6 in an afternoon, but it cannot publish a page where Q7 to Q10 recalculate at a grader's settings, with a map, shareable links, a dark mode and a phone layout. The agent built all of that from plain descriptions, so my time went into deciding the rules, the layout and what to check instead of into syntax.</p>
+        <p>Second, checking became its own step. The agent wrote code faster than I could read it, so I had it prove its numbers: every Q1 to Q6 answer was recomputed a second way with SQL, and Q7 to Q10 were tested at random settings against a separate Python calculation. In a notebook I usually spot-check one or two results by hand.</p>
+        <p>Third, its mistakes were confident ones. The first working version of this site crashed whenever a shared link already had a campus or city chosen, which clicking around from the default view would never reveal; a test that opened eleven saved links caught it. Its first draft of P1 called most homes sold without a list date builder sales, when its own figure was 16%. Each fix came from checking against something independent, not from rereading the code.</p>
         <p>I prefer the agent. It turns a list of requirements into a working site far faster, as long as I treat every number it produces as unverified until it is checked against the data.</p>
       </article>
     </section>

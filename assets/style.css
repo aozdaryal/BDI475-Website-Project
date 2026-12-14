@@ -218,7 +218,7 @@ h1 {
 
 .btn-primary:hover { filter: brightness(1.08); background: var(--mark); }
 
-.btn-small { font-size: 0.8rem; padding: 0.3rem 0.7rem; }
+.btn-small { font-size: 0.8rem; padding: 0.3rem 0.7rem; white-space: nowrap; }
 
 .btn-ghost {
   background: transparent;
@@ -258,6 +258,8 @@ h1 {
 }
 
 .section-nav a:hover { color: var(--text); border-bottom-color: var(--baseline); }
+.section-nav a.is-active { color: var(--text); border-bottom-color: var(--accent); }
+.section-nav a:focus-visible { outline-offset: -2px; }
 
 .loading {
   display: flex;
@@ -596,6 +598,25 @@ input[type="number"]::-webkit-inner-spin-button { opacity: 0.6; }
 
 .leaflet-interactive:hover { stroke-width: 3; }
 
+.leaflet-container { font-family: var(--font-body); }
+
+.leaflet-bar a,
+.leaflet-bar a:hover {
+  background: var(--surface-raised);
+  color: var(--text);
+  border-bottom-color: var(--border);
+}
+
+.leaflet-bar a:hover { background: var(--surface-sunk); }
+.leaflet-bar { border: 1px solid var(--border) !important; box-shadow: none !important; }
+
+.leaflet-control-attribution.leaflet-control {
+  background: color-mix(in srgb, var(--surface) 85%, transparent);
+  color: var(--text-3);
+}
+
+.leaflet-control-attribution a { color: var(--text-2); }
+
 .leaflet-tooltip {
   font-family: var(--font-body);
   background: var(--surface-raised);
@@ -810,6 +831,14 @@ details .table-wrap { margin-top: 0.5rem; }
 
 @media (max-width: 640px) {
   .wrap { padding: 0 1rem; }
+  .masthead { padding-bottom: 2.25rem; }
+  .masthead-top { margin-bottom: 1.5rem; }
+  .theme-toggle { padding: 0.45rem; }
+  .theme-label { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; }
+  .section { padding-top: 2.5rem; }
+  .answer { padding-left: 0.8rem; }
+  .q-controls .field { width: 100%; }
+  .card-head { flex-direction: column; gap: 0.25rem; }
   .card { padding: 1rem; }
   .filters { grid-template-columns: 1fr; }
   .field-wide { grid-column: auto; }
