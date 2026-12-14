@@ -4,7 +4,8 @@ import { draw, baseOptions, theme } from "./charts.js";
 import { DISTANCE_MAX } from "./state.js";
 
 let map = null;
-let tiles = null;
+let states = null;
+let labels = null;
 let markers = [];
 
 const SORT_ICON = {
@@ -219,9 +220,22 @@ function renderTable(data, s) {
 }
 
 function initMap(data, s, onChange) {
-  map = L.map("map", { scrollWheelZoom: false, zoomSnap: 0.5, attributionControl: true });
+  map = L.map("map", { scrollWheelZoom: false, zoomSnap: 0.5, minZoom: 3, maxZoom: 12, attributionControl: true });
+  map.createPane("states").style.zIndex = 350;
   map.fitBounds(L.latLngBounds(data.cities.map(c => [c.lat, c.lon])), { padding: [30, 30] });
-  setTiles();
+  map.attributionControl.addAttribution("State outlines: US Census Bureau, via us-atlas");
+  fetch("assets/geo/us-states.json")
+    .then(r => r.json())
+    .then(geo => { states = L.geoJSON(geo, { pane: "states", interactive: false }).addTo(map); restyleMap(); })
+    .catch(() => {});
+  labels = L.layerGroup(data.cities.map(c => L.marker([c.lat, c.lon], {
+    icon: L.divIcon({ className: "city-label", html: `<span>${esc(c.name)}</span>`, iconSize: null }),
+    interactive: false,
+    keyboard: false,
+  }))).addTo(map);
+  const showLabels = () => el("map").classList.toggle("show-labels", map.getZoom() >= 7);
+  map.on("zoomend", showLabels);
+  showLabels();
   markers = data.cities.map((c, i) => {
     const m = L.circleMarker([c.lat, c.lon], { radius: 6, weight: 2 }).addTo(map);
     m.on("click", () => {
@@ -229,21 +243,20 @@ function initMap(data, s, onChange) {
       s.f.loc = same ? { kind: "all", index: -1 } : { kind: "city", index: i };
       onChange("loc");
     });
-    m.on("keypress", e => { if (e.originalEvent.key === "Enter") m.fire("click"); });
     return m;
   });
   el("map-reset").addEventListener("click", () => { s.f.loc = { kind: "all", index: -1 }; onChange("loc"); });
 }
 
-export function setTiles() {
-  if (!map) return;
-  const dark = document.documentElement.dataset.theme === "dark";
-  if (tiles) tiles.remove();
-  tiles = L.tileLayer(`https://{s}.basemaps.cartocdn.com/${dark ? "dark_all" : "light_all"}/{z}/{x}/{y}{r}.png`, {
-    subdomains: "abcd",
-    maxZoom: 18,
-    attribution: '&copy; <a href="https://www.openstreetmap.org/copyright">OpenStreetMap</a> contributors &copy; <a href="https://carto.com/attributions">CARTO</a>',
-  }).addTo(map);
+export function restyleMap() {
+  if (!states) return;
+  const css = getComputedStyle(document.documentElement);
+  states.setStyle({
+    color: css.getPropertyValue("--map-border").trim(),
+    weight: 1,
+    fillColor: css.getPropertyValue("--map-land").trim(),
+    fillOpacity: 1,
+  });
 }
 
 function updateMap(data, s, refit) {

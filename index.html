@@ -158,7 +158,7 @@
           <div class="card-head">
             <div>
               <h3>Where the sales are</h3>
-              <p class="card-sub">Each circle is a city, sized by its sales under the current filters. Click a city to filter to it.</p>
+              <p class="card-sub">Each circle is a city, placed at the median location of its sales and sized by its sales under the current filters. Click a city to filter to it; zoom in to see city names.</p>
             </div>
             <button type="button" class="btn btn-small" id="map-reset" hidden>Show all</button>
           </div>
@@ -338,7 +338,7 @@
         <p>In earlier assignments I answered questions like Q1 to Q6 myself, writing pandas and SQL in a Jupyter notebook. For this project I directed Claude, a coding agent, and the work changed in three ways.</p>
         <p>First, the scope. A notebook can answer Q1 to Q6 in an afternoon, but it cannot publish a page where Q7 to Q10 recalculate at a grader's settings, with a map, shareable links, a dark mode and a phone layout. The agent built all of that from plain descriptions, so my time went into deciding the rules, the layout and what to check instead of into syntax.</p>
         <p>Second, checking became its own step. The agent wrote code faster than I could read it, so I had it prove its numbers: every Q1 to Q6 answer was recomputed a second way with SQL, and Q7 to Q10 were tested at random settings against a separate Python calculation. In a notebook I usually spot-check one or two results by hand.</p>
-        <p>Third, its mistakes were confident ones. The first working version of this site crashed whenever a shared link already had a campus or city chosen, which clicking around from the default view would never reveal; a test that opened eleven saved links caught it. Its first draft of P1 called most homes sold without a list date builder sales, when its own figure was 16%. Each fix came from checking against something independent, not from rereading the code.</p>
+        <p>Third, its mistakes were confident ones. The first working version crashed whenever a shared link already had a campus or city chosen, which clicking around from the default view would never reveal; a test that opened eleven saved links caught it. Its map also relied on a tile service that now requires an API key. Its own test browser could not load map tiles, so it never saw the blank map; I caught that by opening the live site, and it rebuilt the map from census state outlines. Each fix came from checking against something independent, not from rereading the code.</p>
         <p>I prefer the agent. It turns a list of requirements into a working site far faster, as long as I treat every number it produces as unverified until it is checked against the data.</p>
       </article>
     </section>
@@ -370,7 +370,7 @@
         <h3>How the numbers were checked</h3>
         <p><code>scripts/build_site_data.py</code> computes Q1–Q6 from the CSV with pandas. Every Q1–Q6 figure was recomputed a second way with SQL on the SQLite copy of the data, and Q7–Q10 were tested in the browser at many random settings against a separate Python calculation.</p>
         <h3>Tools</h3>
-        <p>Built with Claude Opus 5.5 as the coding agent. Text is set in Inter and Source Serif 4, both free Google Fonts under the SIL Open Font License, served from this site. Charts use Chart.js 4.6.1 and the map uses Leaflet 1.9.4, with map tiles © OpenStreetMap contributors © CARTO. Hosted on GitHub Pages.</p>
+        <p>Built with Claude Opus 5.5 as the coding agent. Text is set in Inter and Source Serif 4, both free Google Fonts under the SIL Open Font License, served from this site. Charts use Chart.js 4.6.1 and the map uses Leaflet 1.9.4. The map draws state outlines from the US Census Bureau's cartographic boundary files (via the us-atlas package), stored with the site, so it needs no map service or API key. Each city sits at the median latitude and longitude of its sales. Hosted on GitHub Pages.</p>
       </div>
     </section>
   </main>

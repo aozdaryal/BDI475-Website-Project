@@ -48,3 +48,9 @@ Agent used for every entry: Claude (Anthropic).
 - **Where the agent got it wrong:**
   - The Round 1 site got stuck on "Loading" whenever a shared link already had a campus area or city chosen. The agent caught it in Round 3 by opening 11 saved links, including broken ones, and fixed it.
   - Two of its five publishes failed because GitHub's publish step looked for the uploaded files half a second too early. The agent added a 15-second pause to the workflow.
+
+## 2026-12-14: Fixing the map
+
+- **Asked:** "For the "Where the sales are" map with the city circles, the map itself isn't showing but the dots are, and it says "API KEY REQUIRED at a carto.com link". Is there any way we can get a still image of a map to replace it with the api you're trying to use?"
+- **Agent produced:** The map now draws state outlines from the US Census Bureau's cartographic boundary files (through the us-atlas package), stored in the repository by `scripts/build_us_map.py`. It needs no tile service or API key, follows the light and dark themes, keeps the clickable city circles, and shows city names when zoomed in.
+- **Where the agent got it wrong:** It built the map on CARTO's tile service, which now requires an API key. Its own test browser could not reach any tile server, so it never saw the map fail. I caught it by checking the live site. P2 now uses this as its example.

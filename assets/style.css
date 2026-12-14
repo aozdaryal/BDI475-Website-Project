@@ -75,6 +75,9 @@
   --selected: #eaf2fc;
   --answer-row: #fdf0ea;
   --radius: 12px;
+  --map-water: #e8eef4;
+  --map-land: #fbfaf7;
+  --map-border: #c9c7bd;
 }
 
 :root[data-theme="dark"] {
@@ -102,6 +105,9 @@
   --focus: #6da7ec;
   --selected: #1d2a3d;
   --answer-row: #33231b;
+  --map-water: #121418;
+  --map-land: #232322;
+  --map-border: #4a4943;
 }
 
 * { box-sizing: border-box; }
@@ -593,7 +599,24 @@ input[type="number"]::-webkit-inner-spin-button { opacity: 0.6; }
   border-radius: 8px;
   border: 1px solid var(--border);
   z-index: 0;
-  background: var(--surface-sunk);
+  background: var(--map-water);
+}
+
+.city-label {
+  display: none;
+  pointer-events: none;
+}
+
+.show-labels .city-label { display: block; }
+
+.city-label span {
+  display: inline-block;
+  transform: translate(12px, -50%);
+  white-space: nowrap;
+  font-size: 12px;
+  font-weight: 600;
+  color: var(--text);
+  text-shadow: 0 0 3px var(--map-land), 0 0 3px var(--map-land), 0 0 3px var(--map-land);
 }
 
 .leaflet-interactive:hover { stroke-width: 3; }

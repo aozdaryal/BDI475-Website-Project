@@ -53,7 +53,8 @@ The site was built with **Claude Opus 5.5** as the coding agent: I directed the 
   - `data/site_rows.json`: one entry per sale, which the browser uses for the filters and Q7–Q10.
   - `data/site_answers.json`: the answers to Q1–Q6 and the numbers behind the P1 insight.
 - `index.html`, `assets/style.css` and the modules in `assets/js/` make up the site.
-- Charts use [Chart.js](https://www.chartjs.org/) 4.6.1 and the map uses [Leaflet](https://leafletjs.com/) 1.9.4, both saved in `assets/vendor/`. Map tiles are © OpenStreetMap contributors © CARTO.
+- Charts use [Chart.js](https://www.chartjs.org/) 4.6.1 and the map uses [Leaflet](https://leafletjs.com/) 1.9.4, both saved in `assets/vendor/`.
+- The map draws state outlines from `assets/geo/us-states.json`, made by `scripts/build_us_map.py` from the US Census Bureau's 2017 cartographic boundary files as packaged in [us-atlas](https://github.com/topojson/us-atlas). It needs no tile service or API key.
 - Text is set in Inter and Source Serif 4, free Google Fonts under the SIL Open Font License, served from `assets/fonts/`.
 - GitHub Pages publishes the repository on every push to `main` (`.github/workflows/pages.yml`).
 

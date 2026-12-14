@@ -1,7 +1,7 @@
 import { loadData } from "./data.js";
 import { setup, redrawAll, draw, baseOptions } from "./charts.js";
 import { readUrl, writeUrl, defaults } from "./state.js";
-import { initExplore, syncControls, renderExplore, setTiles, invalidateMap } from "./explore.js";
+import { initExplore, syncControls, renderExplore, restyleMap, invalidateMap } from "./explore.js";
 import { renderStatic, renderQ7, renderQ8, renderQ9, renderQ10, readNumber } from "./questions.js";
 import { money, num, pct, days, esc, el, table, formatAmount } from "./util.js";
 
@@ -136,7 +136,7 @@ function initTheme() {
     try { localStorage.setItem("theme", next); } catch (e) {}
     sync();
     redrawAll();
-    setTiles();
+    restyleMap();
     renderExplore(data, s);
   });
 }
