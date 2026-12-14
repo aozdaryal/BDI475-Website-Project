@@ -16,3 +16,35 @@ Agent used for every entry: Claude (Anthropic).
 - **Agent produced:** `scripts/build_summary.py`, which writes `data/site_summary.json` from the CSV. For all campuses, each campus and each city, that file holds medians, price per square foot, days on market, the 12-month change, distance bands, quarterly prices, price ranges and sales by month. It also made the site itself (`index.html`, `assets/style.css`, `assets/app.js`, with Chart.js saved in `assets/vendor/`), filled in the README, added notes on the site to `AGENTS.md`, and opened a pull request.
 - **Checked or changed:** The agent recomputed every market's sales count, median price, price per square foot, days on market and 12-month change a second way, with SQL on `data/college_town_home_sales.sqlite`, and all 30 matched. Its medians match the course's example too: Davis at $889,000 and Pittsboro at $876,985.50, which the site rounds to $876,986.
 - **Where the agent got it wrong:** On its first screenshot of the page, the price histogram's axis labeled the $1,250,000 bar as "$1.3M", because the label rounded to one decimal place. That misstates the price range, so the label now reads "$1.25M". The same review caught two smaller problems: the median price ran into the edge of its box, and cities with no excluded sales showed "0 more fall outside the price rule".
+
+## 2026-11-19: Publishing Part 1
+
+- **Checked or changed:** I merged pull request #1 into `main`, which published the market explorer, and submitted Part 1.
+
+## 2026-12-14: Reading the Part 2 brief and planning
+
+- **Asked:** [attached the Part 2 instructions PDF] "I've uploaded this new part 2 pdf into my BDI475 folder as well as here in chat. This is all that remains for my BDI475 final project. Do the same as the original prompt I sent you."
+- **Agent produced:** It read all 23 pages of the instructions, which were screenshots with no text layer, so it rendered each page as an image. It then broke down the 140-point rubric and the Q1–Q10 questions, laid out a plan, and asked me four questions.
+- **Checked or changed:** I made the four decisions:
+  - keep building on this repository, since Part 1 has been graded
+  - use one long report page rather than a tabbed dashboard
+  - have the agent push each round straight to `main` as its own commit
+  - in P2, say that I prefer working with the agent
+
+## 2026-12-14: Round 1, the first working version
+
+- **Agent produced:** `scripts/build_site_data.py`, `data/site_rows.json` and `data/site_answers.json`, and a rebuilt site. The site has the Q1–Q10 sections, the explore filters with key numbers, the map, the distance slider kept in sync with number inputs, the garage, basement and fireplace filter, filters saved in the URL, the comparison, the sortable table, light and dark modes, Insights, and Data & methods.
+- **Checked or changed:** The agent recomputed Q1–Q6 with SQL on the SQLite file, and all match. It tested Q7–Q10 in the browser at 138 settings against a separate pandas calculation, with no mismatches. Its first test reported every table cell as empty because the tables sit inside closed "Show the numbers" panels; that was a flaw in the test, not the site.
+- **Where the agent got it wrong:**
+  - Its first draft of P1 said "most" homes sold without a list date looked like builder sales, when its own figure was 16%. The sentence now says new construction is about 2.5 times as common among them.
+  - The Q2 answer said "143 other sales of $1 million or more", which counted the $81.5 million sale itself; it now says 142.
+
+## 2026-12-14: Design rounds 1 to 3
+
+- **Agent produced:**
+  - **Round 1:** fonts (Inter and Source Serif 4), the color palette, answer callouts and spacing.
+  - **Round 2:** styled controls, $ formatting in price boxes, sort icons, and hover and focus states; chart titles and axis titles on every chart; a corrected Q2 legend.
+  - **Round 3:** the phone layout, dark mode for the map controls, the active section in the navigation bar, and the empty-results states.
+- **Where the agent got it wrong:**
+  - The Round 1 site got stuck on "Loading" whenever a shared link already had a campus area or city chosen. The agent caught it in Round 3 by opening 11 saved links, including broken ones, and fixed it.
+  - Two of its five publishes failed because GitHub's publish step looked for the uploaded files half a second too early. The agent added a 15-second pause to the workflow.
