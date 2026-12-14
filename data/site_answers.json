@@ -1,0 +1,883 @@
+{
+ "rules": {
+  "price_min": 10000,
+  "price_max": 5000000,
+  "sqft_min": 300,
+  "tax_share_max": 0.1
+ },
+ "counts": {
+  "rows": 35442,
+  "valid": 35371,
+  "below_min": 40,
+  "above_max": 31,
+  "max_price": 81510000,
+  "no_sale_date": 6,
+  "first_sale": "2023-03-27",
+  "last_sale": "2026-03-25",
+  "valid_with_dom": 28028,
+  "garage_blank": 0,
+  "basement_blank": 14226,
+  "fireplace_blank": 10007
+ },
+ "q1": {
+  "rows": [
+   {
+    "city": "Davis, CA",
+    "median": 889000.0,
+    "sales": 941
+   },
+   {
+    "city": "Pittsboro, NC",
+    "median": 876985.5,
+    "sales": 92
+   },
+   {
+    "city": "Chapel Hill, NC",
+    "median": 734000.0,
+    "sales": 2705
+   },
+   {
+    "city": "Charlottesville, VA",
+    "median": 613000.0,
+    "sales": 2759
+   },
+   {
+    "city": "Middleton, WI",
+    "median": 611000.0,
+    "sales": 645
+   },
+   {
+    "city": "Carrboro, NC",
+    "median": 605000.0,
+    "sales": 205
+   },
+   {
+    "city": "Ann Arbor, MI",
+    "median": 572000.0,
+    "sales": 3007
+   },
+   {
+    "city": "Newberry, FL",
+    "median": 439995.0,
+    "sales": 152
+   },
+   {
+    "city": "State College, PA",
+    "median": 430000.0,
+    "sales": 1348
+   },
+   {
+    "city": "Madison, WI",
+    "median": 421000.0,
+    "sales": 5061
+   },
+   {
+    "city": "Savoy, IL",
+    "median": 402700.0,
+    "sales": 247
+   },
+   {
+    "city": "West Lafayette, IN",
+    "median": 379900.0,
+    "sales": 1559
+   },
+   {
+    "city": "Athens, GA",
+    "median": 370000.0,
+    "sales": 2805
+   },
+   {
+    "city": "Gainesville, FL",
+    "median": 350000.0,
+    "sales": 5467
+   },
+   {
+    "city": "Iowa City, IA",
+    "median": 342000.0,
+    "sales": 1909
+   },
+   {
+    "city": "Lafayette, IN",
+    "median": 260000.0,
+    "sales": 3053
+   },
+   {
+    "city": "Champaign, IL",
+    "median": 240000.0,
+    "sales": 2285
+   },
+   {
+    "city": "Urbana, IL",
+    "median": 229900.0,
+    "sales": 1131
+   }
+  ],
+  "answer": [
+   "Davis, CA"
+  ]
+ },
+ "q2": {
+  "rows": [
+   {
+    "city": "Athens, GA",
+    "mean": 491376.8958777541,
+    "median": 370000.0,
+    "gap": 0.3280456645344705,
+    "sales": 2814,
+    "max": 81510000,
+    "min": 100
+   },
+   {
+    "city": "Charlottesville, VA",
+    "mean": 795161.4504504504,
+    "median": 615000.0,
+    "gap": 0.29294544788691124,
+    "sales": 2775,
+    "max": 10000000,
+    "min": 0
+   },
+   {
+    "city": "Middleton, WI",
+    "mean": 709295.4046511628,
+    "median": 611000.0,
+    "gap": 0.16087627602481636,
+    "sales": 645,
+    "max": 4750000,
+    "min": 172700
+   },
+   {
+    "city": "Champaign, IL",
+    "mean": 277275.69947506563,
+    "median": 240000.0,
+    "gap": 0.15531541447944014,
+    "sales": 2286,
+    "max": 4500000,
+    "min": 7500
+   },
+   {
+    "city": "Gainesville, FL",
+    "mean": 403359.0887347088,
+    "median": 350000.0,
+    "gap": 0.1524545392420251,
+    "sales": 5477,
+    "max": 39502000,
+    "min": 2928
+   },
+   {
+    "city": "Ann Arbor, MI",
+    "mean": 656991.9867593512,
+    "median": 571000.0,
+    "gap": 0.15059892602338218,
+    "sales": 3021,
+    "max": 12800000,
+    "min": 1
+   },
+   {
+    "city": "Iowa City, IA",
+    "mean": 389733.9916186485,
+    "median": 342000.0,
+    "gap": 0.13957307490832901,
+    "sales": 1909,
+    "max": 1900000,
+    "min": 10500
+   },
+   {
+    "city": "Chapel Hill, NC",
+    "mean": 837117.0795287187,
+    "median": 735000.0,
+    "gap": 0.13893480207988942,
+    "sales": 2716,
+    "max": 6625000,
+    "min": 1000
+   },
+   {
+    "city": "Madison, WI",
+    "mean": 477144.4426002766,
+    "median": 421000.0,
+    "gap": 0.13335972114079955,
+    "sales": 5061,
+    "max": 3869500,
+    "min": 37838
+   },
+   {
+    "city": "Newberry, FL",
+    "mean": 497059.6118421053,
+    "median": 439995.0,
+    "gap": 0.1296937734340283,
+    "sales": 152,
+    "max": 1903431,
+    "min": 235000
+   },
+   {
+    "city": "State College, PA",
+    "mean": 473504.1547002221,
+    "median": 430000.0,
+    "gap": 0.10117245279121413,
+    "sales": 1351,
+    "max": 3500000,
+    "min": 500
+   },
+   {
+    "city": "Davis, CA",
+    "mean": 976896.1424017004,
+    "median": 889000.0,
+    "gap": 0.09887080135174395,
+    "sales": 941,
+    "max": 4120000,
+    "min": 60000
+   },
+   {
+    "city": "West Lafayette, IN",
+    "mean": 416652.0936497755,
+    "median": 379900.0,
+    "gap": 0.0967414942084114,
+    "sales": 1559,
+    "max": 4200000,
+    "min": 18300
+   },
+   {
+    "city": "Pittsboro, NC",
+    "mean": 954456.8478260869,
+    "median": 876985.5,
+    "gap": 0.0883382311635562,
+    "sales": 92,
+    "max": 1793931,
+    "min": 150000
+   },
+   {
+    "city": "Lafayette, IN",
+    "mean": 282796.6627412496,
+    "median": 260000.0,
+    "gap": 0.08767947208172924,
+    "sales": 3057,
+    "max": 1350000,
+    "min": 1000
+   },
+   {
+    "city": "Urbana, IL",
+    "mean": 246548.81167108755,
+    "median": 229900.0,
+    "gap": 0.07241762362369529,
+    "sales": 1131,
+    "max": 2400000,
+    "min": 28500
+   },
+   {
+    "city": "Savoy, IL",
+    "mean": 420053.16194331984,
+    "median": 402700.0,
+    "gap": 0.04309203363128839,
+    "sales": 247,
+    "max": 1175000,
+    "min": 70000
+   },
+   {
+    "city": "Carrboro, NC",
+    "mean": 612494.6586538461,
+    "median": 601250.0,
+    "gap": 0.018702134975211854,
+    "sales": 208,
+    "max": 2400000,
+    "min": 2809
+   }
+  ],
+  "answer": [
+   "Athens, GA"
+  ],
+  "cause": {
+   "city": "Athens, GA",
+   "largest_sale": 81510000,
+   "second_largest_sale": 9937500,
+   "sales": 2814,
+   "sales_over_1m": 143,
+   "mean_without_largest": 462575.39459651615,
+   "gap_without_largest": 0.2502037691797734,
+   "mean_valid": 455638.72442067735,
+   "median_valid": 370000.0,
+   "gap_valid": 0.23145601194777662
+  }
+ },
+ "q3": {
+  "rows": [
+   {
+    "city": "Davis, CA",
+    "mean_all": 976896.1424017004,
+    "mean_valid": 976896.1424017004,
+    "rank_all": 1,
+    "rank_valid": 1,
+    "moved": 0
+   },
+   {
+    "city": "Pittsboro, NC",
+    "mean_all": 954456.8478260869,
+    "mean_valid": 954456.8478260869,
+    "rank_all": 2,
+    "rank_valid": 2,
+    "moved": 0
+   },
+   {
+    "city": "Chapel Hill, NC",
+    "mean_all": 837117.0795287187,
+    "mean_valid": 823824.2099815157,
+    "rank_all": 3,
+    "rank_valid": 3,
+    "moved": 0
+   },
+   {
+    "city": "Charlottesville, VA",
+    "mean_all": 795161.4504504504,
+    "mean_valid": 759055.1014860456,
+    "rank_all": 4,
+    "rank_valid": 4,
+    "moved": 0
+   },
+   {
+    "city": "Middleton, WI",
+    "mean_all": 709295.4046511628,
+    "mean_valid": 709295.4046511628,
+    "rank_all": 5,
+    "rank_valid": 5,
+    "moved": 0
+   },
+   {
+    "city": "Ann Arbor, MI",
+    "mean_all": 656991.9867593512,
+    "mean_valid": 653387.5610242767,
+    "rank_all": 6,
+    "rank_valid": 6,
+    "moved": 0
+   },
+   {
+    "city": "Carrboro, NC",
+    "mean_all": 612494.6586538461,
+    "mean_valid": 621410.1463414634,
+    "rank_all": 7,
+    "rank_valid": 7,
+    "moved": 0
+   },
+   {
+    "city": "Newberry, FL",
+    "mean_all": 497059.6118421053,
+    "mean_valid": 497059.6118421053,
+    "rank_all": 8,
+    "rank_valid": 8,
+    "moved": 0
+   },
+   {
+    "city": "Athens, GA",
+    "mean_all": 491376.8958777541,
+    "mean_valid": 455638.72442067735,
+    "rank_all": 9,
+    "rank_valid": 11,
+    "moved": -2
+   },
+   {
+    "city": "Madison, WI",
+    "mean_all": 477144.4426002766,
+    "mean_valid": 477144.4426002766,
+    "rank_all": 10,
+    "rank_valid": 9,
+    "moved": 1
+   },
+   {
+    "city": "State College, PA",
+    "mean_all": 473504.1547002221,
+    "mean_valid": 474550.1580118694,
+    "rank_all": 11,
+    "rank_valid": 10,
+    "moved": 1
+   },
+   {
+    "city": "Savoy, IL",
+    "mean_all": 420053.16194331984,
+    "mean_valid": 420053.16194331984,
+    "rank_all": 12,
+    "rank_valid": 12,
+    "moved": 0
+   },
+   {
+    "city": "West Lafayette, IN",
+    "mean_all": 416652.0936497755,
+    "mean_valid": 416652.0936497755,
+    "rank_all": 13,
+    "rank_valid": 13,
+    "moved": 0
+   },
+   {
+    "city": "Gainesville, FL",
+    "mean_all": 403359.0887347088,
+    "mean_valid": 394709.4216206329,
+    "rank_all": 14,
+    "rank_valid": 14,
+    "moved": 0
+   },
+   {
+    "city": "Iowa City, IA",
+    "mean_all": 389733.9916186485,
+    "mean_valid": 389733.9916186485,
+    "rank_all": 15,
+    "rank_valid": 15,
+    "moved": 0
+   },
+   {
+    "city": "Lafayette, IN",
+    "mean_all": 282796.6627412496,
+    "mean_valid": 283162.2495905667,
+    "rank_all": 16,
+    "rank_valid": 16,
+    "moved": 0
+   },
+   {
+    "city": "Champaign, IL",
+    "mean_all": 277275.69947506563,
+    "mean_valid": 277393.76323851204,
+    "rank_all": 17,
+    "rank_valid": 17,
+    "moved": 0
+   },
+   {
+    "city": "Urbana, IL",
+    "mean_all": 246548.81167108755,
+    "mean_valid": 246548.81167108755,
+    "rank_all": 18,
+    "rank_valid": 18,
+    "moved": 0
+   }
+  ],
+  "changed": [
+   "Athens, GA",
+   "Madison, WI",
+   "State College, PA"
+  ]
+ },
+ "q4": {
+  "rows": [
+   {
+    "campus": "University of Illinois Urbana-Champaign",
+    "median_2024": 245000.0,
+    "median_2025": 263500.0,
+    "change": 0.07551020408163267,
+    "sales_2024": 1215,
+    "sales_2025": 1179
+   },
+   {
+    "campus": "University of Virginia",
+    "median_2024": 614923.0,
+    "median_2025": 650000.0,
+    "change": 0.05704291431610131,
+    "sales_2024": 963,
+    "sales_2025": 951
+   },
+   {
+    "campus": "University of Wisconsin-Madison",
+    "median_2024": 430000.0,
+    "median_2025": 450000.0,
+    "change": 0.04651162790697683,
+    "sales_2024": 1893,
+    "sales_2025": 1996
+   },
+   {
+    "campus": "The Pennsylvania State University",
+    "median_2024": 425000.0,
+    "median_2025": 439000.0,
+    "change": 0.03294117647058825,
+    "sales_2024": 432,
+    "sales_2025": 459
+   },
+   {
+    "campus": "The University of Iowa",
+    "median_2024": 345000.0,
+    "median_2025": 355000.0,
+    "change": 0.02898550724637672,
+    "sales_2024": 590,
+    "sales_2025": 706
+   },
+   {
+    "campus": "University of Michigan",
+    "median_2024": 571000.0,
+    "median_2025": 585000.0,
+    "change": 0.024518388791593626,
+    "sales_2024": 907,
+    "sales_2025": 1047
+   },
+   {
+    "campus": "Purdue University",
+    "median_2024": 301000.0,
+    "median_2025": 307000.0,
+    "change": 0.019933554817275656,
+    "sales_2024": 1520,
+    "sales_2025": 1635
+   },
+   {
+    "campus": "University of Florida",
+    "median_2024": 355000.0,
+    "median_2025": 360000.0,
+    "change": 0.014084507042253502,
+    "sales_2024": 1862,
+    "sales_2025": 1950
+   },
+   {
+    "campus": "University of Georgia",
+    "median_2024": 370950.0,
+    "median_2025": 374950.0,
+    "change": 0.010783124410297829,
+    "sales_2024": 990,
+    "sales_2025": 948
+   },
+   {
+    "campus": "University of California, Davis",
+    "median_2024": 900000.0,
+    "median_2025": 885000.0,
+    "change": -0.01666666666666672,
+    "sales_2024": 295,
+    "sales_2025": 347
+   },
+   {
+    "campus": "The University of North Carolina at Chapel Hill",
+    "median_2024": 745000.0,
+    "median_2025": 710500.0,
+    "change": -0.04630872483221482,
+    "sales_2024": 965,
+    "sales_2025": 1060
+   }
+  ],
+  "answer": [
+   "University of Illinois Urbana-Champaign"
+  ],
+  "decreases": [
+   "University of California, Davis",
+   "The University of North Carolina at Chapel Hill"
+  ]
+ },
+ "q5": {
+  "rows": [
+   {
+    "campus": "University of Georgia",
+    "median": 27.0,
+    "sales": 2278
+   },
+   {
+    "campus": "University of Florida",
+    "median": 25.0,
+    "sales": 4505
+   },
+   {
+    "campus": "The University of Iowa",
+    "median": 23.5,
+    "sales": 1248
+   },
+   {
+    "campus": "University of California, Davis",
+    "median": 11.0,
+    "sales": 792
+   },
+   {
+    "campus": "Purdue University",
+    "median": 10.0,
+    "sales": 3896
+   },
+   {
+    "campus": "The University of North Carolina at Chapel Hill",
+    "median": 10.0,
+    "sales": 2408
+   },
+   {
+    "campus": "The Pennsylvania State University",
+    "median": 8.0,
+    "sales": 908
+   },
+   {
+    "campus": "University of Illinois Urbana-Champaign",
+    "median": 7.0,
+    "sales": 2868
+   },
+   {
+    "campus": "University of Michigan",
+    "median": 7.0,
+    "sales": 2448
+   },
+   {
+    "campus": "University of Virginia",
+    "median": 7.0,
+    "sales": 2049
+   },
+   {
+    "campus": "University of Wisconsin-Madison",
+    "median": 7.0,
+    "sales": 4628
+   }
+  ],
+  "slowest": [
+   "University of Georgia"
+  ],
+  "fastest": [
+   "University of Illinois Urbana-Champaign",
+   "University of Michigan",
+   "University of Virginia",
+   "University of Wisconsin-Madison"
+  ]
+ },
+ "q6": {
+  "rows": [
+   {
+    "campus": "University of Illinois Urbana-Champaign",
+    "tax": 19456633.0,
+    "price": 1008225786.0,
+    "rate": 0.019297892664689297,
+    "sales": 3636
+   },
+   {
+    "campus": "University of Michigan",
+    "tax": 29238330.0,
+    "price": 1930761583.0,
+    "rate": 0.015143418150349638,
+    "sales": 2966
+   },
+   {
+    "campus": "University of Wisconsin-Madison",
+    "tax": 40307653.0,
+    "price": 2810010038.0,
+    "rate": 0.014344309256876754,
+    "sales": 5582
+   },
+   {
+    "campus": "The University of Iowa",
+    "tax": 10136022.0,
+    "price": 743991690.0,
+    "rate": 0.013623837653347983,
+    "sales": 1908
+   },
+   {
+    "campus": "University of Florida",
+    "tax": 26482946.0,
+    "price": 2194169195.0,
+    "rate": 0.012069691827024305,
+    "sales": 5506
+   },
+   {
+    "campus": "University of California, Davis",
+    "tax": 10084922.0,
+    "price": 901766620.0,
+    "rate": 0.011183516639815299,
+    "sales": 925
+   },
+   {
+    "campus": "The Pennsylvania State University",
+    "tax": 6795791.0,
+    "price": 632902325.0,
+    "rate": 0.01073750361084548,
+    "sales": 1335
+   },
+   {
+    "campus": "University of Georgia",
+    "tax": 10514026.0,
+    "price": 1271822826.0,
+    "rate": 0.008266895187805035,
+    "sales": 2789
+   },
+   {
+    "campus": "The University of North Carolina at Chapel Hill",
+    "tax": 18572061.0,
+    "price": 2380212954.0,
+    "rate": 0.0078026888177334065,
+    "sales": 2921
+   },
+   {
+    "campus": "University of Virginia",
+    "tax": 15771539.0,
+    "price": 2054803788.0,
+    "rate": 0.007675447695836154,
+    "sales": 2710
+   },
+   {
+    "campus": "Purdue University",
+    "tax": 8969536.0,
+    "price": 1423523850.0,
+    "rate": 0.006300938336930568,
+    "sales": 4405
+   }
+  ],
+  "highest": [
+   "University of Illinois Urbana-Champaign"
+  ],
+  "lowest": [
+   "Purdue University"
+  ],
+  "excluded": 688,
+  "excluded_missing": 590
+ },
+ "p1": {
+  "campuses": [
+   {
+    "campus": "The University of Iowa",
+    "sales": 1909,
+    "with_dates": 1248,
+    "missing_share": 0.3462545835515977,
+    "median_listed": 23.5,
+    "median_blank_as_zero": 3.0
+   },
+   {
+    "campus": "The Pennsylvania State University",
+    "sales": 1348,
+    "with_dates": 908,
+    "missing_share": 0.3264094955489614,
+    "median_listed": 8.0,
+    "median_blank_as_zero": 4.0
+   },
+   {
+    "campus": "University of Virginia",
+    "sales": 2759,
+    "with_dates": 2049,
+    "missing_share": 0.2573396158028271,
+    "median_listed": 7.0,
+    "median_blank_as_zero": 5.0
+   },
+   {
+    "campus": "University of Illinois Urbana-Champaign",
+    "sales": 3663,
+    "with_dates": 2868,
+    "missing_share": 0.21703521703521703,
+    "median_listed": 7.0,
+    "median_blank_as_zero": 5.0
+   },
+   {
+    "campus": "University of Florida",
+    "sales": 5619,
+    "with_dates": 4505,
+    "missing_share": 0.198255917423029,
+    "median_listed": 25.0,
+    "median_blank_as_zero": 14.0
+   },
+   {
+    "campus": "The University of North Carolina at Chapel Hill",
+    "sales": 3002,
+    "with_dates": 2408,
+    "missing_share": 0.19786808794137242,
+    "median_listed": 10.0,
+    "median_blank_as_zero": 6.0
+   },
+   {
+    "campus": "University of Wisconsin-Madison",
+    "sales": 5706,
+    "with_dates": 4628,
+    "missing_share": 0.18892393971258326,
+    "median_listed": 7.0,
+    "median_blank_as_zero": 6.0
+   },
+   {
+    "campus": "University of Georgia",
+    "sales": 2805,
+    "with_dates": 2278,
+    "missing_share": 0.18787878787878787,
+    "median_listed": 27.0,
+    "median_blank_as_zero": 17.0
+   },
+   {
+    "campus": "University of Michigan",
+    "sales": 3007,
+    "with_dates": 2448,
+    "missing_share": 0.185899567675424,
+    "median_listed": 7.0,
+    "median_blank_as_zero": 5.0
+   },
+   {
+    "campus": "University of California, Davis",
+    "sales": 941,
+    "with_dates": 792,
+    "missing_share": 0.15834218916046758,
+    "median_listed": 11.0,
+    "median_blank_as_zero": 8.0
+   },
+   {
+    "campus": "Purdue University",
+    "sales": 4612,
+    "with_dates": 3896,
+    "missing_share": 0.1552471812662619,
+    "median_listed": 10.0,
+    "median_blank_as_zero": 5.0
+   }
+  ],
+  "overall_missing_share": 0.20759944587373838,
+  "no_list_date_share": 0.173107913262277,
+  "median_listed": 11.0,
+  "median_blank_as_zero": 6.0,
+  "mean_listed": 33.92065077779363,
+  "over_a_year": 66,
+  "new_build_share_unlisted": 0.16070553650171485,
+  "new_build_share_listed": 0.06308123632385121,
+  "city_missing": [
+   {
+    "city": "Pittsboro, NC",
+    "share": 0.3804347826086957
+   },
+   {
+    "city": "State College, PA",
+    "share": 0.3167655786350148
+   },
+   {
+    "city": "Carrboro, NC",
+    "share": 0.2682926829268293
+   },
+   {
+    "city": "Charlottesville, VA",
+    "share": 0.25190286335628853
+   },
+   {
+    "city": "Urbana, IL",
+    "share": 0.22015915119363394
+   },
+   {
+    "city": "Champaign, IL",
+    "share": 0.21137855579868708
+   },
+   {
+    "city": "Madison, WI",
+    "share": 0.19344003161430548
+   },
+   {
+    "city": "Gainesville, FL",
+    "share": 0.18693982074263765
+   },
+   {
+    "city": "Chapel Hill, NC",
+    "share": 0.18040665434380776
+   },
+   {
+    "city": "Ann Arbor, MI",
+    "share": 0.1676089125374127
+   },
+   {
+    "city": "Athens, GA",
+    "share": 0.1590017825311943
+   },
+   {
+    "city": "Davis, CA",
+    "share": 0.153028692879915
+   },
+   {
+    "city": "Savoy, IL",
+    "share": 0.13360323886639677
+   },
+   {
+    "city": "Middleton, WI",
+    "share": 0.13023255813953488
+   },
+   {
+    "city": "Newberry, FL",
+    "share": 0.10526315789473684
+   },
+   {
+    "city": "Iowa City, IA",
+    "share": 0.09429020429544265
+   },
+   {
+    "city": "West Lafayette, IN",
+    "share": 0.08531109685695959
+   },
+   {
+    "city": "Lafayette, IN",
+    "share": 0.049132001310186704
+   }
+  ]
+ }
+}

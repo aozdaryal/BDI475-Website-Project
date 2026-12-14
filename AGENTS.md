@@ -13,7 +13,8 @@ Rules:
 - Never put passwords, API keys or other secrets in any file.
 - .github/workflows/pages.yml publishes the repository's files to GitHub Pages, as they are, each time main is pushed. Only add a build step to it if we move to a framework that needs one.
 
-Current site:
-- index.html, assets/style.css and assets/app.js make up the site. Chart.js is saved in assets/vendor/.
-- The site reads data/site_summary.json, made by scripts/build_summary.py. After changing the script, rerun it and commit both files.
-- Rules used on every figure: sale price from $10,000 to $5,000,000; price per square foot only where living_area_sqft is 300 or more; days on market = contract_date - list_date, only when both dates exist. Keep these unless I ask to change them, and keep the "How the numbers are made" section in sync.
+Current site (Part 2, final project):
+- index.html, assets/style.css and the ES modules in assets/js/ make up the site. Chart.js and Leaflet are saved in assets/vendor/.
+- scripts/build_site_data.py makes data/site_rows.json (one entry per sale, for the filters and Q7-Q10) and data/site_answers.json (Q1-Q6 and the P1 numbers). After changing the script, rerun it and commit all three files.
+- Course rules for every number: valid price is sale_price from $10,000 to $5,000,000 inclusive; campus area = university; city = city + state; days on market = contract_date - list_date, only when both dates exist; year and month from sale_date; medians unless a mean is asked for; ranges include their ends; report every tied city or campus area. Q2, the first Q3 ranking, and Q9 use all rows.
+- Q1-Q6 always use the full dataset. Q7-Q10 recalculate in the browser from their own controls. Keep the "Data & methods" section in sync with these rules.

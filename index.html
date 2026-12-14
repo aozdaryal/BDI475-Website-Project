@@ -3,96 +3,366 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>College-Town Home Sales Explorer</title>
-  <meta name="description" content="Home prices, price per square foot, days on market and distance to campus for 35,371 home sales around 11 university campuses, 2023 to 2026.">
+  <title>College-Town Home Sales: Prices, Speed and Taxes Near 11 Campuses</title>
+  <meta name="description" content="An analysis of 35,442 home sales near 11 university campuses, 2023 to 2026: prices, days on market, property taxes and distance to campus.">
   <link rel="icon" href="data:,">
+  <script>
+    (function () {
+      var t = null;
+      try { t = localStorage.getItem("theme"); } catch (e) {}
+      if (t !== "light" && t !== "dark") t = window.matchMedia("(prefers-color-scheme: dark)").matches ? "dark" : "light";
+      document.documentElement.dataset.theme = t;
+    })();
+  </script>
+  <link rel="stylesheet" href="assets/vendor/leaflet/leaflet.css">
   <link rel="stylesheet" href="assets/style.css">
 </head>
-<body>
+<body class="is-loading">
+  <a class="skip-link" href="#main">Skip to content</a>
+
   <header class="masthead">
     <div class="wrap">
-      <p class="eyebrow">College-town home sales &middot; <span id="date-range">2023 to 2026</span></p>
-      <h1>What a home near campus costs</h1>
-      <p class="lede">Explore <span id="lede-sales">35,000+</span> home sales around 11 university campuses. Pick a campus or a city to see what homes sold for, what a square foot costs, how fast homes went under contract, and how prices change with distance from campus.</p>
+      <div class="masthead-top">
+        <span class="brand">College-Town Home Sales</span>
+        <button type="button" id="theme-toggle" class="btn btn-ghost theme-toggle" aria-pressed="false">
+          <svg class="icon icon-moon" viewBox="0 0 24 24" aria-hidden="true"><path d="M20 14.5A8 8 0 0 1 9.5 4a8 8 0 1 0 10.5 10.5z" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"/></svg>
+          <svg class="icon icon-sun" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="4" fill="none" stroke="currentColor" stroke-width="2"/><path d="M12 2v2M12 20v2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M2 12h2M20 12h2M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg>
+          <span class="theme-label">Dark mode</span>
+        </button>
+      </div>
+      <h1>What homes sell for near 11 college campuses</h1>
+      <p class="lede"><span id="count-all">35,442</span> home sales closed between March 2023 and March 2026 in 18 college towns, from Champaign-Urbana to Davis. <span id="count-valid">35,371</span> of them pass the price rule used throughout this site. Explore the market with the filters below, then read the answers to ten questions about prices, speed and taxes.</p>
     </div>
   </header>
 
-  <main class="wrap">
-    <section class="controls" aria-label="Choose an area">
-      <label for="scope">Showing</label>
-      <select id="scope"></select>
-      <span id="scope-detail" class="muted"></span>
-    </section>
+  <nav class="section-nav" aria-label="Sections">
+    <div class="wrap">
+      <a href="#explore">Explore</a>
+      <a href="#compare">Compare</a>
+      <a href="#markets">All markets</a>
+      <a href="#questions">Q1–Q6</a>
+      <a href="#interactive">Q7–Q10</a>
+      <a href="#insights">Insights</a>
+      <a href="#methods">Data &amp; methods</a>
+    </div>
+  </nav>
 
-    <section class="headline" aria-live="polite">
-      <div class="hero">
-        <p class="tile-label">Median sale price</p>
-        <p class="hero-value" id="hero-value">&nbsp;</p>
-        <p class="tile-sub" id="hero-sub">&nbsp;</p>
-      </div>
-      <div class="tiles" id="tiles"></div>
-    </section>
+  <main id="main" class="wrap">
+    <div id="loading" class="loading" role="status">
+      <span class="spinner" aria-hidden="true"></span>
+      <p>Loading 35,442 home sales…</p>
+    </div>
 
-    <section class="charts">
-      <article class="card">
-        <h2>Price per square foot by distance to campus</h2>
-        <p class="card-sub">Median sale price per square foot of living area, by straight-line miles to campus.</p>
-        <div class="chart-box"><canvas id="chart-distance" role="img" aria-label="Bar chart of median price per square foot by distance to campus"></canvas></div>
-        <p class="card-note" id="note-distance"></p>
-        <details><summary>Data table</summary><div id="table-distance"></div></details>
-      </article>
+    <section id="explore" class="section" aria-labelledby="explore-title">
+      <h2 id="explore-title">Explore the market</h2>
+      <p class="section-lede">These filters change the Explore, Compare and All markets sections. Q1–Q6 always use the full dataset, and Q7–Q10 have their own settings. Every setting is saved in the page address, so a copied link opens the same view.</p>
 
-      <article class="card">
-        <h2>Median sale price by quarter</h2>
-        <p class="card-sub">Median price of sales closed in each quarter.</p>
-        <div class="chart-box"><canvas id="chart-quarters" role="img" aria-label="Line chart of median sale price by quarter"></canvas></div>
-        <p class="card-note" id="note-quarters"></p>
-        <details><summary>Data table</summary><div id="table-quarters"></div></details>
-      </article>
-
-      <article class="card">
-        <h2>How sale prices are spread</h2>
-        <p class="card-sub">Number of sales in each $50,000 price range.</p>
-        <div class="chart-box"><canvas id="chart-histogram" role="img" aria-label="Histogram of sale prices"></canvas></div>
-        <p class="card-note">The last bar holds every sale of $1.5 million or more.</p>
-        <details><summary>Data table</summary><div id="table-histogram"></div></details>
-      </article>
-
-      <article class="card">
-        <h2>When homes sell</h2>
-        <p class="card-sub">Average number of sales closed in each calendar month.</p>
-        <div class="chart-box"><canvas id="chart-months" role="img" aria-label="Bar chart of average sales per calendar month"></canvas></div>
-        <p class="card-note" id="note-months"></p>
-        <details><summary>Data table</summary><div id="table-months"></div></details>
-      </article>
-    </section>
-
-    <section class="card compare">
-      <div class="compare-head">
-        <div>
-          <h2>Compare every market</h2>
-          <p class="card-sub">Click a column to sort it. Click a row to show it above.</p>
+      <form class="card filters" id="filters" onsubmit="return false">
+        <div class="field">
+          <label for="f-loc">Campus area or city</label>
+          <select id="f-loc"></select>
         </div>
-        <div class="toggle" role="group" aria-label="Compare by">
-          <button type="button" data-level="campus" aria-pressed="true">Campuses</button>
-          <button type="button" data-level="city" aria-pressed="false">Cities</button>
+        <div class="field">
+          <label for="f-year">Year of sale</label>
+          <select id="f-year"></select>
         </div>
+        <div class="field">
+          <label for="f-beds">Bedrooms</label>
+          <select id="f-beds">
+            <option value="any">Any</option>
+            <option value="1">1</option>
+            <option value="2">2</option>
+            <option value="3">3</option>
+            <option value="4">4</option>
+            <option value="5">5</option>
+            <option value="6+">6 or more</option>
+          </select>
+        </div>
+        <fieldset class="field field-pair">
+          <legend>Sale price ($)</legend>
+          <div class="pair">
+            <label class="sr-only" for="f-pmin">Minimum sale price</label>
+            <input id="f-pmin" type="number" inputmode="numeric" step="1000" placeholder="Min">
+            <span class="pair-sep" aria-hidden="true">to</span>
+            <label class="sr-only" for="f-pmax">Maximum sale price</label>
+            <input id="f-pmax" type="number" inputmode="numeric" step="1000" placeholder="Max">
+          </div>
+        </fieldset>
+        <fieldset class="field field-wide">
+          <legend>Distance to campus (miles)</legend>
+          <div class="range" id="f-distance">
+            <div class="range-track"><div class="range-fill"></div></div>
+            <label class="sr-only" for="f-dmin-range">Minimum miles to campus, slider</label>
+            <input type="range" id="f-dmin-range" min="0" step="0.1">
+            <label class="sr-only" for="f-dmax-range">Maximum miles to campus, slider</label>
+            <input type="range" id="f-dmax-range" min="0" step="0.1">
+          </div>
+          <div class="pair">
+            <label class="sr-only" for="f-dmin">Minimum miles to campus</label>
+            <input id="f-dmin" type="number" min="0" step="0.1" inputmode="decimal">
+            <span class="pair-sep" aria-hidden="true">to</span>
+            <label class="sr-only" for="f-dmax">Maximum miles to campus</label>
+            <input id="f-dmax" type="number" min="0" step="0.1" inputmode="decimal">
+          </div>
+        </fieldset>
+        <fieldset class="field field-feature">
+          <legend>Garage</legend>
+          <div class="segmented">
+            <input type="radio" name="garage" id="garage-any" value="any"><label for="garage-any">Any</label>
+            <input type="radio" name="garage" id="garage-yes" value="yes"><label for="garage-yes">Yes</label>
+            <input type="radio" name="garage" id="garage-no" value="no"><label for="garage-no">No</label>
+            <input type="radio" name="garage" id="garage-unknown" value="unknown"><label for="garage-unknown">Unknown</label>
+          </div>
+        </fieldset>
+        <fieldset class="field field-feature">
+          <legend>Basement</legend>
+          <div class="segmented">
+            <input type="radio" name="basement" id="basement-any" value="any"><label for="basement-any">Any</label>
+            <input type="radio" name="basement" id="basement-yes" value="yes"><label for="basement-yes">Yes</label>
+            <input type="radio" name="basement" id="basement-no" value="no"><label for="basement-no">No</label>
+            <input type="radio" name="basement" id="basement-unknown" value="unknown"><label for="basement-unknown">Unknown</label>
+          </div>
+        </fieldset>
+        <fieldset class="field field-feature">
+          <legend>Fireplace</legend>
+          <div class="segmented">
+            <input type="radio" name="fireplace" id="fireplace-any" value="any"><label for="fireplace-any">Any</label>
+            <input type="radio" name="fireplace" id="fireplace-yes" value="yes"><label for="fireplace-yes">Yes</label>
+            <input type="radio" name="fireplace" id="fireplace-no" value="no"><label for="fireplace-no">No</label>
+            <input type="radio" name="fireplace" id="fireplace-unknown" value="unknown"><label for="fireplace-unknown">Unknown</label>
+          </div>
+        </fieldset>
+        <div class="filter-actions">
+          <button type="button" class="btn" id="f-reset">Reset filters</button>
+          <button type="button" class="btn btn-primary" id="f-copy">Copy link to this view</button>
+          <span id="copy-status" class="copy-status" role="status"></span>
+        </div>
+      </form>
+
+      <div id="explore-empty" class="empty-note" role="status" hidden>No sales match these filters. Try a wider price or distance range, or reset the filters.</div>
+
+      <p class="scope-line">Showing <strong id="explore-scope">All 11 campus areas</strong></p>
+      <div class="kpis">
+        <div class="kpi"><p class="kpi-label">Sales</p><p class="kpi-value" id="k-sales">—</p><p class="kpi-sub">Valid prices that match the filters</p></div>
+        <div class="kpi"><p class="kpi-label">Median sale price</p><p class="kpi-value" id="k-price">—</p><p class="kpi-sub">Half sold for more, half for less</p></div>
+        <div class="kpi"><p class="kpi-label">Median price per sq ft</p><p class="kpi-value" id="k-ppsf">—</p><p class="kpi-sub">Homes of 300 sq ft or more</p></div>
+        <div class="kpi"><p class="kpi-label">Median days on market</p><p class="kpi-value" id="k-dom">—</p><p class="kpi-sub" id="k-dom-sub">&nbsp;</p></div>
+        <div class="kpi"><p class="kpi-label">Median distance to campus</p><p class="kpi-value" id="k-miles">—</p><p class="kpi-sub">Straight-line miles</p></div>
       </div>
-      <div class="table-wrap"><table id="compare-table"></table></div>
+
+      <div class="explore-grid">
+        <article class="card">
+          <div class="card-head">
+            <div>
+              <h3>Where the sales are</h3>
+              <p class="card-sub">Each circle is a city, sized by its sales under the current filters. Click a city to filter to it.</p>
+            </div>
+            <button type="button" class="btn btn-small" id="map-reset" hidden>Show all</button>
+          </div>
+          <div id="map" class="map" role="region" aria-label="Map of the 18 cities"></div>
+        </article>
+        <article class="card">
+          <h3>Sale prices</h3>
+          <p class="card-sub">Number of sales in each $50,000 price range, for the current filters.</p>
+          <div class="chart-box" style="height:300px"><canvas id="explore-hist" role="img" aria-label="Histogram of sale prices for the current filters"></canvas></div>
+        </article>
+      </div>
     </section>
 
-    <section class="card notes" id="data-notes">
-      <h2>How the numbers are made</h2>
-      <ul id="notes-list"></ul>
+    <section id="compare" class="section" aria-labelledby="compare-title">
+      <h2 id="compare-title">Compare two markets</h2>
+      <p class="section-lede">Pick any two campus areas or cities. The comparison uses every filter above except location.</p>
+      <div class="card compare">
+        <div class="compare-pickers">
+          <div class="field"><label for="cmp-a">First market</label><select id="cmp-a"></select></div>
+          <div class="field"><label for="cmp-b">Second market</label><select id="cmp-b"></select></div>
+        </div>
+        <div id="cmp-grid" class="cmp-grid"></div>
+        <p id="cmp-summary" class="cmp-summary"></p>
+      </div>
+    </section>
+
+    <section id="markets" class="section" aria-labelledby="markets-title">
+      <h2 id="markets-title">Every market at a glance</h2>
+      <p class="section-lede">Medians for each city or campus area under the current filters, ignoring the location filter. Click a column header to sort, or a row to filter to that market.</p>
+      <div class="card">
+        <div class="toggle" role="group" aria-label="Group the table by">
+          <button type="button" class="toggle-btn" data-group="city" aria-pressed="true">Cities</button>
+          <button type="button" class="toggle-btn" data-group="campus" aria-pressed="false">Campus areas</button>
+        </div>
+        <div id="results-table" class="table-wrap"></div>
+      </div>
+    </section>
+
+    <section id="questions" class="section" aria-labelledby="questions-title">
+      <h2 id="questions-title">Q1–Q6: the full dataset</h2>
+      <p class="section-lede">These answers always use every sale under the rules in Data &amp; methods, whatever the filters above are set to. Highlighted bars mark the answer.</p>
+
+      <article class="card question" id="q1" aria-labelledby="q1-title">
+        <p class="q-tag">Q1</p>
+        <h3 id="q1-title">Which city has the highest median sale price?</h3>
+        <p class="answer" id="q1-answer"></p>
+        <div class="chart-box"><canvas id="q1-chart" role="img" aria-label="Bar chart of median sale price for every city"></canvas></div>
+        <details><summary>Show the numbers</summary><div id="q1-table" class="table-wrap"></div></details>
+      </article>
+
+      <article class="card question" id="q2" aria-labelledby="q2-title">
+        <p class="q-tag">Q2</p>
+        <h3 id="q2-title">Using all rows, which city's mean sale price is furthest above its median?</h3>
+        <p class="answer" id="q2-answer"></p>
+        <div class="chart-box"><canvas id="q2-chart" role="img" aria-label="Dot chart of mean and median sale price for every city, using all rows"></canvas></div>
+        <details><summary>Show the numbers</summary><div id="q2-table" class="table-wrap"></div></details>
+      </article>
+
+      <article class="card question" id="q3" aria-labelledby="q3-title">
+        <p class="q-tag">Q3</p>
+        <h3 id="q3-title">How do city rankings by mean sale price change when the price rule is applied?</h3>
+        <p class="answer" id="q3-answer"></p>
+        <div class="chart-box"><canvas id="q3-chart" role="img" aria-label="Slope chart of each city's rank by mean sale price, all rows versus valid prices"></canvas></div>
+        <details><summary>Show the numbers</summary><div id="q3-table" class="table-wrap"></div></details>
+      </article>
+
+      <article class="card question" id="q4" aria-labelledby="q4-title">
+        <p class="q-tag">Q4</p>
+        <h3 id="q4-title">How did each campus area's median sale price change from 2024 to 2025?</h3>
+        <p class="answer" id="q4-answer"></p>
+        <div class="chart-box"><canvas id="q4-chart" role="img" aria-label="Bar chart of percent change in median sale price by campus area"></canvas></div>
+        <details><summary>Show the numbers</summary><div id="q4-table" class="table-wrap"></div></details>
+      </article>
+
+      <article class="card question" id="q5" aria-labelledby="q5-title">
+        <p class="q-tag">Q5</p>
+        <h3 id="q5-title">Which campus areas sell fastest and slowest?</h3>
+        <p class="answer" id="q5-answer"></p>
+        <div class="chart-box"><canvas id="q5-chart" role="img" aria-label="Bar chart of median days on market by campus area"></canvas></div>
+        <details><summary>Show the numbers</summary><div id="q5-table" class="table-wrap"></div></details>
+      </article>
+
+      <article class="card question" id="q6" aria-labelledby="q6-title">
+        <p class="q-tag">Q6</p>
+        <h3 id="q6-title">Which campus areas carry the highest and lowest property tax burden?</h3>
+        <p class="answer" id="q6-answer"></p>
+        <div class="chart-box"><canvas id="q6-chart" role="img" aria-label="Bar chart of total property tax as a percent of total sale price by campus area"></canvas></div>
+        <details><summary>Show the numbers</summary><div id="q6-table" class="table-wrap"></div></details>
+      </article>
+    </section>
+
+    <section id="interactive" class="section" aria-labelledby="interactive-title">
+      <h2 id="interactive-title">Q7–Q10: choose the settings</h2>
+      <p class="section-lede">Each question has its own settings. The answer and chart recalculate from the data as soon as you change one. Ranges include their end values, and prices outside $10,000 to $5,000,000 are never counted in Q7, Q8 and Q10.</p>
+
+      <article class="card question" id="q7" aria-labelledby="q7-title">
+        <p class="q-tag">Q7</p>
+        <h3 id="q7-title">For a chosen number of bedrooms, which city has the lowest median sale price?</h3>
+        <div class="q-controls">
+          <div class="field"><label for="q7-beds">Bedrooms (exactly)</label><input id="q7-beds" type="number" min="0" step="1" inputmode="numeric"></div>
+        </div>
+        <p class="answer" id="q7-answer" aria-live="polite"></p>
+        <div class="chart-box"><canvas id="q7-chart" role="img" aria-label="Bar chart of median sale price by city for the chosen bedroom count"></canvas></div>
+        <details><summary>Show the numbers</summary><div id="q7-table" class="table-wrap"></div></details>
+      </article>
+
+      <article class="card question" id="q8" aria-labelledby="q8-title">
+        <p class="q-tag">Q8</p>
+        <h3 id="q8-title">For a chosen price range, which city has the shortest median days on market?</h3>
+        <div class="q-controls">
+          <div class="field"><label for="q8-min">Minimum price ($)</label><input id="q8-min" type="number" min="0" step="1000" inputmode="numeric"></div>
+          <div class="field"><label for="q8-max">Maximum price ($)</label><input id="q8-max" type="number" min="0" step="1000" inputmode="numeric"></div>
+        </div>
+        <p class="answer" id="q8-answer" aria-live="polite"></p>
+        <div class="chart-box"><canvas id="q8-chart" role="img" aria-label="Bar chart of median days on market by city for the chosen price range"></canvas></div>
+        <details><summary>Show the numbers</summary><div id="q8-table" class="table-wrap"></div></details>
+      </article>
+
+      <article class="card question" id="q9" aria-labelledby="q9-title">
+        <p class="q-tag">Q9</p>
+        <h3 id="q9-title">For a chosen city and year, how many sales were recorded each month?</h3>
+        <div class="q-controls">
+          <div class="field"><label for="q9-city">City</label><select id="q9-city"></select></div>
+          <div class="field"><label for="q9-year">Year</label><select id="q9-year"></select></div>
+        </div>
+        <p class="answer" id="q9-answer" aria-live="polite"></p>
+        <p class="q-rule">Uses all rows with a sale date, with no price rule, as the question asks.</p>
+        <div class="chart-box"><canvas id="q9-chart" role="img" aria-label="Bar chart of sales by month for the chosen city and year"></canvas></div>
+        <details><summary>Show the numbers</summary><div id="q9-table" class="table-wrap"></div></details>
+      </article>
+
+      <article class="card question" id="q10" aria-labelledby="q10-title">
+        <p class="q-tag">Q10</p>
+        <h3 id="q10-title">For a chosen campus area, budget and bedroom count, how far from campus are the homes?</h3>
+        <div class="q-controls">
+          <div class="field"><label for="q10-campus">Campus area</label><select id="q10-campus"></select></div>
+          <div class="field"><label for="q10-budget">Maximum budget ($)</label><input id="q10-budget" type="number" min="0" step="1000" inputmode="numeric"></div>
+          <div class="field"><label for="q10-beds">Minimum bedrooms</label><input id="q10-beds" type="number" min="0" step="1" inputmode="numeric"></div>
+        </div>
+        <p class="answer" id="q10-answer" aria-live="polite"></p>
+        <div class="chart-box"><canvas id="q10-chart" role="img" aria-label="Histogram of distance to campus for matching sales, with the median marked"></canvas></div>
+        <details><summary>Show the numbers</summary><div id="q10-table" class="table-wrap"></div></details>
+      </article>
+    </section>
+
+    <section id="insights" class="section" aria-labelledby="insights-title">
+      <h2 id="insights-title">Insights</h2>
+
+      <article class="card prose" id="p1" aria-labelledby="p1-title">
+        <p class="q-tag">P1</p>
+        <h3 id="p1-title">Data quality: a blank date is not a fast sale</h3>
+        <div id="p1-numbers"></div>
+        <div class="chart-box"><canvas id="p1-chart" role="img" aria-label="Bar chart comparing median days on market by campus area with blanks excluded and with blanks counted as zero"></canvas></div>
+        <details><summary>Show the numbers</summary><div id="p1-table" class="table-wrap"></div></details>
+      </article>
+
+      <article class="card prose" id="p2" aria-labelledby="p2-title">
+        <p class="q-tag">P2</p>
+        <h3 id="p2-title">Working with a coding agent</h3>
+        <p>In earlier assignments I answered questions like Q1 to Q6 myself, writing pandas and SQL in a Jupyter notebook one cell at a time. For this project I directed Claude, a coding agent, and the work felt different in three ways.</p>
+        <p>First, the scope was different. A notebook could answer Q1 to Q6 in an afternoon, but it cannot publish a page where Q7 to Q10 recalculate at a grader's settings, with a map, a shareable link, a dark mode and a phone layout. The agent built all of that from plain descriptions, and my time went into deciding the rules, the layout and what to check rather than into syntax.</p>
+        <p>Second, checking became a separate step instead of something that happens as I type. The agent wrote the code faster than I could read it, so I asked it to prove its numbers: it recomputed every Q1 to Q6 answer a second way with SQL on the SQLite copy of the data, and tested Q7 to Q10 at random settings against a separate Python calculation. In a notebook I usually spot-check one or two results by hand.</p>
+        <p>Third, the agent's mistakes were confident ones. In Part 1 its price chart labeled the $1,250,000 range "$1.3M", and its own check reported my live site still showed the placeholder after it had already updated, because it had read a cached copy. In this project its first draft of P1 said most homes sold without a list date looked like builder sales, when the figure it had just computed was 16%. Each was caught by checking against something independent, a screenshot of the chart, the deployed file, or the number itself, not by rereading the code.</p>
+        <p>I prefer the agent. It turns a list of requirements into a working site far faster, as long as I treat every number it produces as unverified until it is checked against the data.</p>
+      </article>
+    </section>
+
+    <section id="methods" class="section" aria-labelledby="methods-title">
+      <h2 id="methods-title">Data &amp; methods</h2>
+      <div class="card prose methods" id="methods-body">
+        <h3>The data</h3>
+        <p>College-town home sales dataset, version 1.0 (2026), from the University of Illinois-Deloitte Foundation Center for Business Emerging Technologies. Data collected March 2026. It holds <span data-count="rows"></span> sales that closed from <span data-count="first_sale"></span> to <span data-count="last_sale"></span> in 18 cities near 11 universities. Each row is one sale, keyed by <code>listing_id</code>. No rows were removed because two sales share a street address.</p>
+        <h3>Rules used for every number</h3>
+        <ul>
+          <li><strong>Price rule.</strong> A valid price is a <code>sale_price</code> from $10,000 to $5,000,000, inclusive. It leaves out <span data-count="below_min"></span> sales under $10,000 (one at $0) and <span data-count="above_max"></span> over $5,000,000 (up to <span data-count="max_price"></span>). Q2, the first ranking in Q3, and Q9 use all rows, as those questions ask. In Q8 and Q10, amounts typed outside the price range are capped to it.</li>
+          <li><strong>Campus area</strong> is the <code>university</code> column (11 values). <strong>City</strong> is city and state together, such as Champaign, IL (18 values). Charts use short campus names, such as Illinois for the University of Illinois Urbana-Champaign.</li>
+          <li><strong>Days on market</strong> is <code>contract_date</code> minus <code>list_date</code>, in days, only for sales with both dates (<span data-count="valid_with_dom"></span> valid-price sales). A blank date is never treated as zero.</li>
+          <li><strong>Year and month</strong> come from <code>sale_date</code>. <span data-count="no_sale_date"></span> rows have no sale date and are left out of anything by year or month.</li>
+          <li><strong>Medians</strong> are used unless a question asks for a mean. With an even number of sales, the median is the average of the two middle values. Ranges include their end values.</li>
+          <li><strong>Ties.</strong> When cities or campus areas tie, all of them are reported, as in Q5, where four campus areas tie for fastest.</li>
+        </ul>
+        <h3>Missing and impossible values</h3>
+        <ul>
+          <li><strong>Garage, basement and fireplace</strong> blanks are shown as Unknown, never as No. Basement is blank on <span data-count="basement_blank"></span> rows and fireplace on <span data-count="fireplace_blank"></span>. Garage has no blanks, so its Unknown option always returns no sales.</li>
+          <li><strong>Price per square foot</strong> uses only homes with 300 sq ft or more of living area, because 127 rows list 0.</li>
+          <li><strong>Property tax (Q6)</strong> uses valid-price sales with a tax amount above 0 and below 10% of the sale price. That removes blanks and obvious errors, such as one bill of $1,000,000,000.</li>
+          <li>The <code>home_type</code> column is not used because it labels almost every home, condos included, as single family.</li>
+        </ul>
+        <h3>Charts</h3>
+        <p>Q1 to Q10 use four chart types: bar charts (Q1, Q4, Q5, Q6, Q7, Q8, Q9), a dot chart of mean and median (Q2), a slope chart of rankings (Q3), and a histogram (Q10). The answer is highlighted in orange. In Q5 and Q6 the opposite extreme is in blue, and in Q4 decreases are in red.</p>
+        <h3>How the numbers were checked</h3>
+        <p><code>scripts/build_site_data.py</code> computes Q1–Q6 from the CSV with pandas. Every Q1–Q6 figure was recomputed a second way with SQL on the SQLite copy of the data, and Q7–Q10 were tested in the browser at many random settings against a separate Python calculation.</p>
+        <h3>Tools</h3>
+        <p>Built with Claude Opus 5.5 as the coding agent. Charts use Chart.js 4.6.1 and the map uses Leaflet 1.9.4, with map tiles © OpenStreetMap contributors © CARTO. Hosted on GitHub Pages.</p>
+      </div>
     </section>
   </main>
 
-  <footer class="wrap footer">
-    <p>Data: College-town home sales dataset, version 1.0 (2026). University of Illinois-Deloitte Foundation Center for Business Emerging Technologies. Data collected March 2026.</p>
-    <p>Every figure on this page is computed from <code>data/college_town_home_sales.csv</code> by <code>scripts/build_summary.py</code>. Charts drawn with Chart.js. <a href="https://github.com/aozdaryal/BDI475-Website-Project">Code on GitHub</a>.</p>
+  <footer class="footer">
+    <div class="wrap">
+      <p>Data: College-town home sales dataset, version 1.0 (2026). University of Illinois-Deloitte Foundation Center for Business Emerging Technologies. Data collected March 2026.</p>
+      <p>Built by Alp Ozdaryal for BDI 475 at the University of Illinois. <a href="https://github.com/aozdaryal/BDI475-Website-Project">Code on GitHub</a>.</p>
+    </div>
   </footer>
 
   <script src="assets/vendor/chart.umd.min.js"></script>
-  <script src="assets/app.js"></script>
+  <script src="assets/vendor/leaflet/leaflet.js"></script>
+  <script type="module" src="assets/js/main.js"></script>
 </body>
 </html>
