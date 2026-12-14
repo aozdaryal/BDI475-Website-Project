@@ -164,6 +164,7 @@ async function start() {
   invalidateMap();
   renderExplore(data, s, "loc");
   writeUrl(data, s);
+  if (document.fonts) document.fonts.ready.then(() => redrawAll());
 
   let wide = window.innerWidth >= 640;
   window.addEventListener("resize", () => {

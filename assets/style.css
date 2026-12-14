@@ -1,7 +1,55 @@
+@font-face {
+  font-family: "Inter";
+  font-style: normal;
+  font-weight: 400;
+  font-display: swap;
+  src: url("fonts/inter-latin-400-normal.woff2") format("woff2");
+}
+
+@font-face {
+  font-family: "Inter";
+  font-style: normal;
+  font-weight: 500;
+  font-display: swap;
+  src: url("fonts/inter-latin-500-normal.woff2") format("woff2");
+}
+
+@font-face {
+  font-family: "Inter";
+  font-style: normal;
+  font-weight: 600;
+  font-display: swap;
+  src: url("fonts/inter-latin-600-normal.woff2") format("woff2");
+}
+
+@font-face {
+  font-family: "Inter";
+  font-style: normal;
+  font-weight: 700;
+  font-display: swap;
+  src: url("fonts/inter-latin-700-normal.woff2") format("woff2");
+}
+
+@font-face {
+  font-family: "Source Serif 4";
+  font-style: normal;
+  font-weight: 600;
+  font-display: swap;
+  src: url("fonts/source-serif-4-latin-600-normal.woff2") format("woff2");
+}
+
+@font-face {
+  font-family: "Source Serif 4";
+  font-style: normal;
+  font-weight: 700;
+  font-display: swap;
+  src: url("fonts/source-serif-4-latin-700-normal.woff2") format("woff2");
+}
+
 :root {
   color-scheme: light;
-  --font-body: system-ui, -apple-system, "Segoe UI", sans-serif;
-  --font-head: system-ui, -apple-system, "Segoe UI", sans-serif;
+  --font-body: "Inter", system-ui, -apple-system, "Segoe UI", sans-serif;
+  --font-head: "Source Serif 4", Georgia, "Times New Roman", serif;
   --page: #f6f5f2;
   --surface: #fcfcfb;
   --surface-raised: #ffffff;
@@ -20,7 +68,9 @@
   --masthead: #13294b;
   --masthead-text: #ffffff;
   --masthead-sub: #c8d3e6;
-  --brand-accent: #ff5f05;
+  --brand-accent: #eb6834;
+  --chip-bg: #13294b;
+  --chip-text: #ffffff;
   --focus: #2a78d6;
   --selected: #eaf2fc;
   --answer-row: #fdf0ea;
@@ -46,6 +96,9 @@
   --negative: #e66767;
   --masthead: #0f1f3a;
   --masthead-sub: #a9b8d2;
+  --brand-accent: #d95926;
+  --chip-bg: #2b4a7a;
+  --chip-text: #f0efec;
   --focus: #6da7ec;
   --selected: #1d2a3d;
   --answer-row: #33231b;
@@ -103,7 +156,7 @@ a { color: var(--mark); }
 .masthead {
   background: var(--masthead);
   color: var(--masthead-text);
-  padding: 1.25rem 0 2.5rem;
+  padding: 1.25rem 0 3rem;
   border-bottom: 4px solid var(--brand-accent);
 }
 
@@ -122,10 +175,12 @@ a { color: var(--mark); }
 
 h1 {
   font-family: var(--font-head);
-  font-size: clamp(2rem, 4.5vw, 3.1rem);
-  line-height: 1.1;
+  font-weight: 700;
+  font-size: clamp(2.1rem, 5vw, 3.4rem);
+  line-height: 1.08;
+  letter-spacing: -0.01em;
   margin: 0;
-  max-width: 22ch;
+  max-width: 20ch;
 }
 
 .lede {
@@ -222,19 +277,37 @@ h1 {
 
 body.is-loading .section { visibility: hidden; }
 
-.section { padding: 2.5rem 0 0.5rem; }
+.section {
+  padding: 3.5rem 0 0.5rem;
+  border-top: 1px solid var(--border);
+  margin-top: 1.5rem;
+}
+
+#explore { border-top: 0; margin-top: 0; padding-top: 2.5rem; }
+
+.kicker {
+  margin: 0 0 0.35rem;
+  font-size: 0.75rem;
+  font-weight: 700;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  color: var(--accent);
+}
 
 h2 {
   font-family: var(--font-head);
-  font-size: 1.7rem;
-  line-height: 1.2;
-  margin: 0 0 0.4rem;
+  font-weight: 700;
+  font-size: clamp(1.6rem, 3vw, 2.1rem);
+  line-height: 1.15;
+  letter-spacing: -0.005em;
+  margin: 0 0 0.5rem;
 }
 
 h3 {
-  font-family: var(--font-head);
-  font-size: 1.15rem;
-  line-height: 1.3;
+  font-family: var(--font-body);
+  font-weight: 600;
+  font-size: 1.1rem;
+  line-height: 1.35;
   margin: 0;
 }
 
@@ -248,8 +321,9 @@ h3 {
   background: var(--surface);
   border: 1px solid var(--border);
   border-radius: var(--radius);
-  padding: 1.25rem 1.5rem;
-  margin-bottom: 1rem;
+  padding: 1.5rem 1.75rem;
+  margin-bottom: 1.25rem;
+  box-shadow: 0 1px 2px rgba(11, 11, 11, 0.04);
 }
 
 .card-head {
@@ -268,7 +342,8 @@ h3 {
 .filters {
   display: grid;
   grid-template-columns: repeat(4, minmax(0, 1fr));
-  gap: 1rem 1.25rem;
+  gap: 1.1rem 1.5rem;
+  align-items: start;
 }
 
 .field {
@@ -410,7 +485,8 @@ input[type="number"] {
 .segmented input:focus-visible + label { outline: 2px solid var(--focus); outline-offset: -2px; }
 
 .filter-actions {
-  grid-column: 1 / -1;
+  grid-column: span 1;
+  align-self: end;
   display: flex;
   flex-wrap: wrap;
   align-items: center;
@@ -445,8 +521,8 @@ input[type="number"] {
   padding: 1rem 1.1rem;
 }
 
-.kpi-label { margin: 0; font-size: 0.85rem; color: var(--text-2); }
-.kpi-value { margin: 0.2rem 0; font-size: 1.6rem; font-weight: 700; line-height: 1.2; font-variant-numeric: tabular-nums; }
+.kpi-label { margin: 0; font-size: 0.78rem; font-weight: 600; letter-spacing: 0.03em; text-transform: uppercase; color: var(--text-2); }
+.kpi-value { margin: 0.25rem 0; font-size: 1.65rem; font-weight: 700; line-height: 1.15; letter-spacing: -0.01em; font-variant-numeric: tabular-nums; }
 .kpi-sub { margin: 0; font-size: 0.78rem; color: var(--text-3); }
 
 .explore-grid {
@@ -590,21 +666,26 @@ input[type="number"] {
 
 .q-tag {
   display: inline-block;
-  margin: 0 0 0.4rem;
-  padding: 0.1rem 0.55rem;
+  margin: 0 0 0.5rem;
+  padding: 0.1rem 0.6rem;
   border-radius: 999px;
-  background: var(--masthead);
-  color: #ffffff;
+  background: var(--chip-bg);
+  color: var(--chip-text);
   font-size: 0.78rem;
   font-weight: 700;
   letter-spacing: 0.04em;
 }
 
 .answer {
-  margin: 0.6rem 0 1rem;
+  margin: 0.8rem 0 1.25rem;
+  padding: 0.15rem 0 0.15rem 1rem;
+  border-left: 3px solid var(--accent);
   font-size: 1rem;
-  max-width: 60rem;
+  line-height: 1.6;
+  max-width: 62rem;
 }
+
+.answer strong { font-weight: 600; }
 
 .q-rule { margin: -0.5rem 0 0.75rem; font-size: 0.82rem; color: var(--text-3); }
 
