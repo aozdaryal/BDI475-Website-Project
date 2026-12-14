@@ -37,6 +37,11 @@ jobs:
         uses: actions/upload-pages-artifact@v4
         with:
           path: .
+      # GitHub sometimes takes a moment to list a just-uploaded package, and
+      # the publish step fails with "No artifacts named github-pages" if it
+      # looks too soon. A short pause avoids that.
+      - name: Wait for the package to register
+        run: sleep 15
       - name: Publish to GitHub Pages
         id: deployment
         uses: actions/deploy-pages@v4
