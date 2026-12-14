@@ -104,18 +104,23 @@ function fillCounts() {
 }
 
 function initNav() {
-  const links = [...document.querySelectorAll(".section-nav a")];
+  const bar = document.querySelector(".section-nav .wrap");
+  const links = [...bar.querySelectorAll("a")];
   const byId = new Map(links.map(a => [a.getAttribute("href").slice(1), a]));
   const seen = new Map();
+  let current = null;
   const observer = new IntersectionObserver(entries => {
     entries.forEach(e => seen.set(e.target.id, e.isIntersecting ? e.intersectionRatio : 0));
     let best = null;
     seen.forEach((ratio, id) => { if (ratio > 0 && (!best || ratio > seen.get(best))) best = id; });
-    links.forEach(a => a.classList.remove("is-active"));
-    if (best && byId.has(best)) {
-      const a = byId.get(best);
-      a.classList.add("is-active");
-      a.scrollIntoView({ block: "nearest", inline: "nearest" });
+    if (best === current) return;
+    current = best;
+    links.forEach(a => a.classList.toggle("is-active", a === byId.get(best)));
+    const a = byId.get(best);
+    if (!a) return;
+    const left = a.offsetLeft - bar.offsetLeft;
+    if (left < bar.scrollLeft || left + a.offsetWidth > bar.scrollLeft + bar.clientWidth) {
+      bar.scrollTo({ left: Math.max(0, left - 16) });
     }
   }, { rootMargin: "-80px 0px -45% 0px", threshold: [0, 0.1, 0.3, 0.6] });
   byId.forEach((a, id) => { const sec = document.getElementById(id); if (sec) observer.observe(sec); });
