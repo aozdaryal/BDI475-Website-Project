@@ -1,5 +1,5 @@
 import { filterRows, summarize, groupSummaries, locationKey, parseLocation, locationName } from "./data.js";
-import { money, moneyShort, num, pct, days, miles, milesNum, esc, el, parseAmount } from "./util.js";
+import { money, moneyShort, num, pct, days, miles, milesNum, esc, el, parseAmount, formatAmount } from "./util.js";
 import { draw, baseOptions, theme } from "./charts.js";
 import { DISTANCE_MAX } from "./state.js";
 
@@ -36,6 +36,7 @@ export function initExplore(data, s, onChange) {
   const priceInput = (id, key, fallback) => el(id).addEventListener("change", e => {
     const v = parseAmount(e.target.value);
     s.f[key] = v === null || Number.isNaN(v) ? fallback() : v;
+    e.target.value = formatAmount(s.f[key]);
     onChange();
   });
   priceInput("f-pmin", "pmin", () => data.rules.price_min);
@@ -90,14 +91,15 @@ function syncDistance(s) {
   const hi = (s.f.dmax / DISTANCE_MAX) * 100;
   el("f-distance").style.setProperty("--lo", lo + "%");
   el("f-distance").style.setProperty("--hi", hi + "%");
+  el("f-dmin-range").style.zIndex = s.f.dmin > DISTANCE_MAX * 0.9 ? 3 : 1;
 }
 
 export function syncControls(data, s) {
   el("f-loc").value = locationKey(data, s.f.loc);
   el("f-year").value = s.f.year;
   el("f-beds").value = s.f.beds;
-  el("f-pmin").value = s.f.pmin;
-  el("f-pmax").value = s.f.pmax;
+  el("f-pmin").value = formatAmount(s.f.pmin);
+  el("f-pmax").value = formatAmount(s.f.pmax);
   syncDistance(s);
   ["garage", "basement", "fireplace"].forEach(name => {
     const r = document.querySelector(`input[name="${name}"][value="${s.f[name]}"]`);
@@ -134,7 +136,7 @@ function drawHistogram(data, idx) {
   for (const i of idx) bins[Math.min(bins.length - 1, Math.floor(data.r.p[i] / step))]++;
   const labels = bins.map((b, i) => i === bins.length - 1 ? moneyShort(top) + "+" : moneyShort(i * step));
   draw("explore-hist", t => {
-    const o = baseOptions(t, { format: v => num(v), valueTitle: "Sales", categoryTitle: "Sale price" });
+    const o = baseOptions(t, { format: v => num(v), valueTitle: "Number of sales", categoryTitle: "Sale price" });
     o.datasets = { bar: { categoryPercentage: 1, barPercentage: 0.9 } };
     o.scales.x.ticks.autoSkip = false;
     o.scales.x.ticks.maxRotation = 0;

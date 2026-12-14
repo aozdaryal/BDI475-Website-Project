@@ -3,7 +3,7 @@ import { setup, redrawAll, draw, baseOptions } from "./charts.js";
 import { readUrl, writeUrl, defaults } from "./state.js";
 import { initExplore, syncControls, renderExplore, setTiles, invalidateMap } from "./explore.js";
 import { renderStatic, renderQ7, renderQ8, renderQ9, renderQ10, readNumber } from "./questions.js";
-import { money, num, pct, days, esc, el, table } from "./util.js";
+import { money, num, pct, days, esc, el, table, formatAmount } from "./util.js";
 
 let data;
 let s;
@@ -19,12 +19,12 @@ function initQuestions() {
   el("q10-campus").innerHTML = data.campuses.map((c, i) => `<option value="${i}">${esc(c.name)}</option>`).join("");
 
   el("q7-beds").value = s.q7.beds;
-  el("q8-min").value = s.q8.min;
-  el("q8-max").value = s.q8.max;
+  el("q8-min").value = formatAmount(s.q8.min);
+  el("q8-max").value = formatAmount(s.q8.max);
   el("q9-city").value = s.q9.city;
   el("q9-year").value = s.q9.year;
   el("q10-campus").value = s.q10.campus;
-  el("q10-budget").value = s.q10.budget;
+  el("q10-budget").value = formatAmount(s.q10.budget);
   el("q10-beds").value = s.q10.beds;
 
   const on = (id, fn) => {
@@ -39,6 +39,10 @@ function initQuestions() {
   on("q10-campus", () => { s.q10.campus = Number(el("q10-campus").value); renderQ10(data, s); writeUrl(data, s); });
   on("q10-budget", () => { s.q10.budget = readNumber(el("q10-budget")); renderQ10(data, s); writeUrl(data, s); });
   on("q10-beds", () => { s.q10.beds = readNumber(el("q10-beds")); renderQ10(data, s); writeUrl(data, s); });
+  ["q8-min", "q8-max", "q10-budget"].forEach(id => el(id).addEventListener("blur", e => {
+    const v = readNumber(e.target);
+    if (Number.isFinite(v)) e.target.value = formatAmount(v);
+  }));
 }
 
 function renderDynamicQuestions() {
@@ -63,7 +67,7 @@ function renderInsight() {
   const sorted = [...rows].sort((a, b) => b.median_listed - a.median_listed);
   el("p1-chart").parentElement.style.height = sorted.length * 34 + 90 + "px";
   draw("p1-chart", t => {
-    const o = baseOptions(t, { horizontal: true, format: v => num(v), valueTitle: "Median days on market", padding: { right: 24 } });
+    const o = baseOptions(t, { horizontal: true, format: v => num(v), valueTitle: "Median days on market", categoryTitle: "Campus area", padding: { right: 24 } });
     o.plugins.legend.display = true;
     o.plugins.legend.position = "top";
     o.plugins.legend.align = "start";

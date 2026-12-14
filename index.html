@@ -82,13 +82,13 @@
           </select>
         </div>
         <fieldset class="field field-wide">
-          <legend>Sale price ($)</legend>
+          <legend>Sale price</legend>
           <div class="pair">
             <label class="sr-only" for="f-pmin">Minimum sale price</label>
-            <input id="f-pmin" type="number" inputmode="numeric" step="1000" placeholder="Min">
+            <div class="input-money"><span aria-hidden="true">$</span><input id="f-pmin" type="text" inputmode="numeric" autocomplete="off" placeholder="Min"></div>
             <span class="pair-sep" aria-hidden="true">to</span>
             <label class="sr-only" for="f-pmax">Maximum sale price</label>
-            <input id="f-pmax" type="number" inputmode="numeric" step="1000" placeholder="Max">
+            <div class="input-money"><span aria-hidden="true">$</span><input id="f-pmax" type="text" inputmode="numeric" autocomplete="off" placeholder="Max"></div>
           </div>
         </fieldset>
         <fieldset class="field field-wide">
@@ -167,6 +167,7 @@
         <article class="card">
           <h3>Sale prices</h3>
           <p class="card-sub">Number of sales in each $50,000 price range, for the current filters.</p>
+          <p class="chart-title">Sales by sale price</p>
           <div class="chart-box" style="height:300px"><canvas id="explore-hist" role="img" aria-label="Histogram of sale prices for the current filters"></canvas></div>
         </article>
       </div>
@@ -208,6 +209,7 @@
         <p class="q-tag">Q1</p>
         <h3 id="q1-title">Which city has the highest median sale price?</h3>
         <p class="answer" id="q1-answer"></p>
+        <p class="chart-title">Median sale price by city, valid prices</p>
         <div class="chart-box"><canvas id="q1-chart" role="img" aria-label="Bar chart of median sale price for every city"></canvas></div>
         <details><summary>Show the numbers</summary><div id="q1-table" class="table-wrap"></div></details>
       </article>
@@ -216,6 +218,7 @@
         <p class="q-tag">Q2</p>
         <h3 id="q2-title">Using all rows, which city's mean sale price is furthest above its median?</h3>
         <p class="answer" id="q2-answer"></p>
+        <p class="chart-title">Mean and median sale price by city, all rows</p>
         <div class="chart-box"><canvas id="q2-chart" role="img" aria-label="Dot chart of mean and median sale price for every city, using all rows"></canvas></div>
         <details><summary>Show the numbers</summary><div id="q2-table" class="table-wrap"></div></details>
       </article>
@@ -224,6 +227,7 @@
         <p class="q-tag">Q3</p>
         <h3 id="q3-title">How do city rankings by mean sale price change when the price rule is applied?</h3>
         <p class="answer" id="q3-answer"></p>
+        <p class="chart-title">Rank by mean sale price: all rows vs. valid prices</p>
         <div class="chart-box"><canvas id="q3-chart" role="img" aria-label="Slope chart of each city's rank by mean sale price, all rows versus valid prices"></canvas></div>
         <details><summary>Show the numbers</summary><div id="q3-table" class="table-wrap"></div></details>
       </article>
@@ -232,6 +236,7 @@
         <p class="q-tag">Q4</p>
         <h3 id="q4-title">How did each campus area's median sale price change from 2024 to 2025?</h3>
         <p class="answer" id="q4-answer"></p>
+        <p class="chart-title">Change in median sale price by campus area, 2024 to 2025</p>
         <div class="chart-box"><canvas id="q4-chart" role="img" aria-label="Bar chart of percent change in median sale price by campus area"></canvas></div>
         <details><summary>Show the numbers</summary><div id="q4-table" class="table-wrap"></div></details>
       </article>
@@ -240,6 +245,7 @@
         <p class="q-tag">Q5</p>
         <h3 id="q5-title">Which campus areas sell fastest and slowest?</h3>
         <p class="answer" id="q5-answer"></p>
+        <p class="chart-title">Median days on market by campus area</p>
         <div class="chart-box"><canvas id="q5-chart" role="img" aria-label="Bar chart of median days on market by campus area"></canvas></div>
         <details><summary>Show the numbers</summary><div id="q5-table" class="table-wrap"></div></details>
       </article>
@@ -248,6 +254,7 @@
         <p class="q-tag">Q6</p>
         <h3 id="q6-title">Which campus areas carry the highest and lowest property tax burden?</h3>
         <p class="answer" id="q6-answer"></p>
+        <p class="chart-title">Total property tax as a share of total sale price, by campus area</p>
         <div class="chart-box"><canvas id="q6-chart" role="img" aria-label="Bar chart of total property tax as a percent of total sale price by campus area"></canvas></div>
         <details><summary>Show the numbers</summary><div id="q6-table" class="table-wrap"></div></details>
       </article>
@@ -265,6 +272,7 @@
           <div class="field"><label for="q7-beds">Bedrooms (exactly)</label><input id="q7-beds" type="number" min="0" step="1" inputmode="numeric"></div>
         </div>
         <p class="answer" id="q7-answer" aria-live="polite"></p>
+        <p class="chart-title" id="q7-chart-title"></p>
         <div class="chart-box"><canvas id="q7-chart" role="img" aria-label="Bar chart of median sale price by city for the chosen bedroom count"></canvas></div>
         <details><summary>Show the numbers</summary><div id="q7-table" class="table-wrap"></div></details>
       </article>
@@ -273,10 +281,11 @@
         <p class="q-tag">Q8</p>
         <h3 id="q8-title">For a chosen price range, which city has the shortest median days on market?</h3>
         <div class="q-controls">
-          <div class="field"><label for="q8-min">Minimum price ($)</label><input id="q8-min" type="number" min="0" step="1000" inputmode="numeric"></div>
-          <div class="field"><label for="q8-max">Maximum price ($)</label><input id="q8-max" type="number" min="0" step="1000" inputmode="numeric"></div>
+          <div class="field"><label for="q8-min">Minimum price</label><div class="input-money"><span aria-hidden="true">$</span><input id="q8-min" type="text" inputmode="numeric" autocomplete="off" placeholder=""></div></div>
+          <div class="field"><label for="q8-max">Maximum price</label><div class="input-money"><span aria-hidden="true">$</span><input id="q8-max" type="text" inputmode="numeric" autocomplete="off" placeholder=""></div></div>
         </div>
         <p class="answer" id="q8-answer" aria-live="polite"></p>
+        <p class="chart-title" id="q8-chart-title"></p>
         <div class="chart-box"><canvas id="q8-chart" role="img" aria-label="Bar chart of median days on market by city for the chosen price range"></canvas></div>
         <details><summary>Show the numbers</summary><div id="q8-table" class="table-wrap"></div></details>
       </article>
@@ -290,6 +299,7 @@
         </div>
         <p class="answer" id="q9-answer" aria-live="polite"></p>
         <p class="q-rule">Uses all rows with a sale date, with no price rule, as the question asks.</p>
+        <p class="chart-title" id="q9-chart-title"></p>
         <div class="chart-box"><canvas id="q9-chart" role="img" aria-label="Bar chart of sales by month for the chosen city and year"></canvas></div>
         <details><summary>Show the numbers</summary><div id="q9-table" class="table-wrap"></div></details>
       </article>
@@ -299,10 +309,11 @@
         <h3 id="q10-title">For a chosen campus area, budget and bedroom count, how far from campus are the homes?</h3>
         <div class="q-controls">
           <div class="field"><label for="q10-campus">Campus area</label><select id="q10-campus"></select></div>
-          <div class="field"><label for="q10-budget">Maximum budget ($)</label><input id="q10-budget" type="number" min="0" step="1000" inputmode="numeric"></div>
+          <div class="field"><label for="q10-budget">Maximum budget</label><div class="input-money"><span aria-hidden="true">$</span><input id="q10-budget" type="text" inputmode="numeric" autocomplete="off" placeholder=""></div></div>
           <div class="field"><label for="q10-beds">Minimum bedrooms</label><input id="q10-beds" type="number" min="0" step="1" inputmode="numeric"></div>
         </div>
         <p class="answer" id="q10-answer" aria-live="polite"></p>
+        <p class="chart-title" id="q10-chart-title"></p>
         <div class="chart-box"><canvas id="q10-chart" role="img" aria-label="Histogram of distance to campus for matching sales, with the median marked"></canvas></div>
         <details><summary>Show the numbers</summary><div id="q10-table" class="table-wrap"></div></details>
       </article>
@@ -316,6 +327,7 @@
         <p class="q-tag">P1</p>
         <h3 id="p1-title">Data quality: a blank date is not a fast sale</h3>
         <div id="p1-numbers"></div>
+        <p class="chart-title">Median days on market by campus area, two ways of handling blank dates</p>
         <div class="chart-box"><canvas id="p1-chart" role="img" aria-label="Bar chart comparing median days on market by campus area with blanks excluded and with blanks counted as zero"></canvas></div>
         <details><summary>Show the numbers</summary><div id="p1-table" class="table-wrap"></div></details>
       </article>

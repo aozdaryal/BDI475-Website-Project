@@ -80,3 +80,7 @@ export function table(headers, rows, opts = {}) {
   }).join("");
   return `<table class="data-table${opts.compact ? " compact" : ""}"><thead>${head}</thead><tbody>${body}</tbody></table>`;
 }
+
+export function formatAmount(v) {
+  return Number.isFinite(v) ? Math.round(v).toLocaleString("en-US") : "";
+}
