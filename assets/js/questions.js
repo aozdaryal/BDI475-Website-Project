@@ -88,7 +88,7 @@ function q2(data, q) {
       },
     };
     o.scales.x.min = 200000;
-    o.interaction = { mode: "index", intersect: false, axis: "y" };
+    o.interaction = { mode: "index", intersect: true, axis: "y" };
     return {
       type: "bar",
       data: {

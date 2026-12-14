@@ -60,3 +60,13 @@ Agent used for every entry: Claude (Anthropic).
 - **Asked:** "I'm having slight trouble scrolling smoothly towards the bottom of the page. I'm not 100% sure where that's coming from, since my mouse scroll wheel is slightly broken and the smoothness mostly comes back when I use the trackpad, though there is a little bit of a glitch. Could this be caused somehow not by my mouse? Check for that first, then I'll go ahead and submit"
 - **Agent produced:** A test that scrolled the whole page with the mouse wheel and recorded every scroll the page made on its own. The cause was the site, not the mouse. To keep the highlighted section link visible, the code called `scrollIntoView` on the sticky section bar, and because the page reserves 64 px at the top for that bar, 732 of 733 calls pulled the page back up about 64 px. The bar now only slides sideways, and only when the highlighted link is off-screen.
 - **Where the agent got it wrong:** The bug came in with design round 3, and the agent's screenshot tests never scrolled the page the way a person does. I noticed it while using the site. After the fix, the test reaches the bottom in exactly the expected number of scroll steps on a laptop and on a phone, with no slow frames.
+
+## 2026-12-14: Pushing back on the scrolling fix
+
+- **Asked:** "The scroll issue is still happening around the "Insights" and "Data & methods" area, you're sure it's fixed? Also, this is another thing you can add into the section where I made changes and didn't just blindly accept what you did"
+- **Agent produced:**
+  - It confirmed the live site serves the fixed code.
+  - It rescrolled Insights and Data & methods in its own browser at five setups, including 125% and 150% Windows scaling and small trackpad-like steps.
+  - It reran the test on the live site in the browser pane of the Claude app on my Windows laptop (1024 px at 125%). It found no backward jumps, no scrolling started by the page, and no layout shifts.
+  - It found one remaining source of jitter in that area: the Insights chart, like Q2, showed a large tooltip whenever the cursor was anywhere over it, so the tooltip popped up while the chart slid past under a still cursor. Tooltips now appear only when pointing at a bar or dot.
+- **Checked or changed:** I did not accept "fixed" on the agent's word and had it test on my own computer. P2 now names this and the map as the two mistakes I caught on the live site.

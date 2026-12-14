@@ -71,7 +71,7 @@ function renderInsight() {
     o.plugins.legend.display = true;
     o.plugins.legend.position = "top";
     o.plugins.legend.align = "start";
-    o.interaction = { mode: "index", intersect: false, axis: "y" };
+    o.interaction = { mode: "index", intersect: true, axis: "y" };
     o.plugins.tooltip.displayColors = true;
     o.plugins.tooltip.callbacks = {
       title: items => sorted[items[0].dataIndex].campus,
